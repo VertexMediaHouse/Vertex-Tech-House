@@ -22,7 +22,7 @@ const BROCHURE = {
 };
 
 const navLinks = [
-  { label: "Our Work", href: "/#our-work", icon: FolderHeart },
+  { label: "Portfolio", href: "/portfolio", icon: FolderHeart },
   { label: "Why Us", href: "/#why-choose-us", icon: Info },
   { label: "Reviews", href: "/#reviews", icon: HelpCircle },
 ];
