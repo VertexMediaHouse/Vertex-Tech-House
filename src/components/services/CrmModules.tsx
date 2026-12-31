@@ -964,7 +964,6 @@ const modules: Module[] = [
 export function CrmModules() {
   return (
     <BuildStack
-      eyebrow="CRM modules"
       title={
         <>
           Everything your sales team needs, <span className="text-[#ff4d31]">in one CRM.</span>

@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
-import { Hero } from "@/components/site/Hero";
-import { ServiceOverview } from "@/components/site/ServiceOverview";
-import { Portfolio } from "@/components/site/Portfolio";
-import { WhyChooseUs } from "@/components/site/WhyChooseUs";
-import { Reviews, videoTestimonials } from "@/components/site/Reviews";
-import { MediaHouseCTA } from "@/components/site/MediaHouseCTA";
+import { Hero } from "@/components/home/Hero";
+import { Features } from "@/components/home/Features";
+import { Industries } from "@/components/home/Industries";
+import { Savings } from "@/components/home/Savings";
+import { AskAI } from "@/components/home/AskAI";
+import { Team } from "@/components/home/Team";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,12 +16,13 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <PageShell after={<MediaHouseCTA />}>
+    <PageShell>
       <Hero />
-      <ServiceOverview />
-      <Portfolio />
-      <WhyChooseUs />
-      <Reviews videos={videoTestimonials} />
+      <Features />
+      <Industries />
+      <Savings />
+      <AskAI />
+      <Team />
     </PageShell>
   );
 }

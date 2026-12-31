@@ -1,8 +1,14 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { PageShell } from "@/components/site/PageShell";
-import { projects, projectImage, type Project } from "@/components/portfolio/projects";
+import { PageHero, heroLede } from "@/components/site/PageHero";
+import { Process } from "@/components/site/Process";
+import { lightBand } from "@/components/home/ui";
+import { projects, type Project } from "@/components/portfolio/projects";
+import { ProjectStage, appTagline } from "@/components/portfolio/MiniApps";
 
 const description =
   "Websites, CRMs and automation we've built for real estate, construction, finance, media and manufacturing clients.";
@@ -21,127 +27,116 @@ export const Route = createFileRoute("/portfolio/")({
   component: PortfolioPage,
 });
 
-const sites = projects.filter((p) => p.kind === "website");
-const apps = projects.filter((p) => p.kind === "app");
+// Systems first (they run behind a login, so they get a running sample screen), then websites.
+const ordered = [
+  ...projects.filter((p) => p.kind === "app"),
+  ...projects.filter((p) => p.kind === "website"),
+];
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
-function SiteCard({ site, index }: { site: Project; index: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay: (index % 2) * 0.08, ease }}
-    >
-      <Link
-        to="/portfolio/$slug"
-        params={{ slug: site.slug }}
-        className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff4d31]"
-      >
-        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-neutral-100 ring-1 ring-black/5 dark:bg-white/[0.04] dark:ring-white/10">
-          {/* the page peeks up from the bottom; on hover it scrolls through the full screenshot */}
-          <img
-            src={projectImage(site.slug, "full")}
-            alt={`${site.name} website`}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-x-6 top-6 h-[calc(100%-1.5rem)] w-[calc(100%-3rem)] rounded-t-xl object-cover object-top shadow-[0_24px_48px_-24px_rgba(0,0,0,0.35)] ring-1 ring-black/10 transition-[object-position] duration-[5000ms] ease-in-out group-hover:object-bottom motion-reduce:transition-none sm:inset-x-10 sm:top-10 sm:h-[calc(100%-2.5rem)] sm:w-[calc(100%-5rem)]"
-          />
-        </div>
-        <div className="mt-5 flex items-start justify-between gap-4 px-1">
-          <div className="min-w-0">
-            <h3 className="text-xl font-semibold tracking-tight text-neutral-950 dark:text-white">
-              {site.name}
-            </h3>
-            <p className="mt-0.5 text-sm text-neutral-500">
-              {site.industry} · {site.location}
-            </p>
-          </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-700 transition-colors group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white dark:border-white/15 dark:text-neutral-300 dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-neutral-950">
-            View project
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </span>
-        </div>
-        <p className="mt-3 max-w-[60ch] px-1 text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">
-          {site.summary}
-        </p>
-        <ul className="mt-4 flex flex-wrap gap-1.5 px-1">
-          {site.tags.map((t) => (
-            <li
-              key={t}
-              className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs text-neutral-600 dark:bg-white/[0.06] dark:text-neutral-400"
-            >
-              {t}
-            </li>
-          ))}
-        </ul>
-      </Link>
-    </motion.div>
-  );
-}
+const filters = [
+  ["All work", () => true],
+  ["CRMs and systems", (p: Project) => p.kind === "app"],
+  ["Websites", (p: Project) => p.kind === "website"],
+] as const;
 
 function PortfolioPage() {
+  const [filter, setFilter] = useState(0);
+  const reduce = useReducedMotion();
+  const shown = ordered.filter(filters[filter][1]);
+
   return (
     <PageShell>
-      <section className="relative w-full px-4 pt-32 pb-12 sm:px-6 md:px-8 md:pt-40 md:pb-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col items-center text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-neutral-200/70 bg-white/60 px-3 py-1 text-xs font-medium text-neutral-600 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d31]" />
-              Portfolio
-            </span>
-            <h1 className="mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-neutral-950 md:text-6xl lg:text-7xl dark:text-white">
-              Work that's <span className="text-[#ff4d31]">live right now.</span>
-            </h1>
-            <p className="mt-8 max-w-2xl text-base text-neutral-600 md:text-lg dark:text-neutral-400">
-              Websites, CRMs and automation running for clients in real estate, construction,
-              finance, media and manufacturing. Hover a card to scroll the site, open it for the
-              full story.
-            </p>
-          </div>
+      {/* TODO(content): the mockup also promises "what the client says". Add client quotes to
+          each case study once clients approve them. */}
+      <PageHero title="Work you can check">
+        <p className={heroLede}>
+          Watch each system run, then open it for the problem, the solution and what we built.
+        </p>
+      </PageHero>
 
-          <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2">
-            {sites.map((s, i) => (
-              <SiteCard key={s.slug} site={s} index={i} />
+      <section className={cn(lightBand, "bg-neutral-100 dark:bg-neutral-950")}>
+        <div className="mx-auto max-w-7xl">
+          <div
+            role="group"
+            aria-label="Filter projects"
+            className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1 shadow-sm ring-1 ring-black/5 [scrollbar-width:none] dark:bg-neutral-900 dark:ring-white/10"
+          >
+            {filters.map(([label, test], i) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={filter === i}
+                onClick={() => setFilter(i)}
+                className={cn(
+                  "relative shrink-0 rounded-full px-3 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors sm:px-5 sm:text-sm",
+                  filter === i
+                    ? "text-white dark:text-neutral-950"
+                    : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white",
+                )}
+              >
+                {filter === i && (
+                  <motion.span
+                    layoutId="portfolio-filter"
+                    className="absolute inset-0 rounded-full bg-neutral-950 dark:bg-white"
+                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                  />
+                )}
+                <span className="relative">
+                  {label}{" "}
+                  <span className="tabular-nums opacity-60">{ordered.filter(test).length}</span>
+                </span>
+              </button>
             ))}
           </div>
 
-          <div className="mt-28 grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h2 className="text-3xl font-semibold tracking-tight text-neutral-950 md:text-4xl dark:text-white">
-                CRMs & internal systems
-              </h2>
-              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">
-                These run behind a login with client data inside, so there's no public link. Open
-                one for the full write-up, or ask us for a walkthrough on a call.
-              </p>
-            </div>
-            <ul className="divide-y divide-neutral-200 border-y border-neutral-200 lg:col-span-8 dark:divide-white/10 dark:border-white/10">
-              {apps.map((a) => (
-                <li key={a.slug}>
-                  <Link
-                    to="/portfolio/$slug"
-                    params={{ slug: a.slug }}
-                    className="group grid gap-1 py-6 sm:grid-cols-[12rem_1fr_auto] sm:items-center sm:gap-8"
-                  >
-                    <div>
-                      <div className="text-lg font-semibold tracking-tight text-neutral-950 transition-colors group-hover:text-[#ff4d31] dark:text-white">
-                        {a.name}
-                      </div>
-                      <div className="text-sm text-neutral-500">{a.tags[0]}</div>
-                    </div>
-                    <p className="text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">
-                      {a.summary}
-                    </p>
-                    <ArrowRight className="hidden h-4 w-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff4d31] sm:block" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <motion.ul layout={!reduce} className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {shown.map((p, i) => (
+              <motion.li
+                key={p.slug}
+                layout={!reduce}
+                initial={reduce ? false : { opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: (i % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <ProjectCard project={p} />
+              </motion.li>
+            ))}
+          </motion.ul>
+          <p className="mt-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
+            CRM screens show sample data, because client records are private.
+          </p>
         </div>
       </section>
+
+      <Process />
     </PageShell>
+  );
+}
+
+function ProjectCard({ project: p }: { project: Project }) {
+  const tagline = appTagline[p.slug] ?? p.industry;
+  return (
+    <Link
+      to="/portfolio/$slug"
+      params={{ slug: p.slug }}
+      className="group block rounded-[1.75rem] bg-white p-2 shadow-[0_20px_40px_-24px_rgba(0,0,0,0.25)] ring-1 ring-black/5 transition-shadow hover:shadow-[0_30px_60px_-24px_rgba(0,0,0,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff4d31] dark:bg-neutral-900 dark:ring-white/10"
+    >
+      <ProjectStage project={p} className="aspect-[16/11]" />
+      <div className="flex items-center justify-between gap-4 px-4 pt-5 pb-3 sm:px-5">
+        <div className="min-w-0">
+          <h2 className="truncate text-2xl font-medium tracking-[-0.03em] text-neutral-950 dark:text-white">
+            {p.name}
+          </h2>
+          <p className="mt-0.5 truncate text-neutral-500 dark:text-neutral-400">{tagline}</p>
+        </div>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-neutral-950 text-white transition-colors group-hover:bg-[#ff4d31] dark:bg-white dark:text-neutral-950 dark:group-hover:bg-[#ff4d31] dark:group-hover:text-white">
+          <ArrowRight
+            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </span>
+      </div>
+    </Link>
   );
 }

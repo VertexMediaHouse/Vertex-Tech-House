@@ -1,22 +1,23 @@
 # Vertex Tech House - AI Indexing Guide
 
 Site purpose:
-Vertex Tech House is a service-based tech agency building websites, custom ERP and CRM systems, and AI automation.
+Vertex Tech House is a service-based tech agency building AI-powered CRM and ERP systems, its own product RaaS (Result as a Service), and AI automation.
 Sister company of Vertex Media House (vertexmediahouse.com), which handles video editing.
 
 Core services:
-- Website design and development
-- Custom ERP systems
-- Custom CRM builds, pipelines, integrations and reporting
+- AI-powered CRM builds, pipelines, integrations and reporting
+- AI-powered ERP systems
+- RaaS (Result as a Service), our own AI business operating system for Indian businesses
 - AI automation: n8n workflows, AI voice agents, chat/task agents and outbound campaigns
 
 Key pages for understanding the business:
-- / → Overview of services, case studies and contact
+- / → The system we build, industries we build for, a savings calculator, Ask AI, the team, and booking
 - /services → Overview of all services, with live demo builds
-- /services/website → Website design and development
+- /services/raas → RaaS (Result as a Service), our business operating system: marketing, CRM, GST accounting, inventory, HR
 - /services/erp → Custom ERP systems
 - /services/crm → Custom CRM development
 - /services/automation → Business automation (n8n workflows, AI agents, integrations)
+- /portfolio → Client websites, CRMs and automation, each with a case study at /portfolio/<project>
 
 Content priority order:
 1. Homepage

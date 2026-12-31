@@ -1,38 +1,28 @@
-import { createFileRoute } from "@tanstack/react-router";
-import {
-  Bot,
-  Workflow,
-  PhoneCall,
-  Send,
-  Network,
-  Terminal,
-  Database,
-  Kanban,
-  Inbox,
-  Plug,
-  ChartColumn,
-  ArrowRightLeft,
-} from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Boxes, Check, Kanban, LayoutGrid, Workflow } from "lucide-react";
+import { calTrigger } from "@/lib/contact";
+import { cn } from "@/lib/utils";
 import { PageShell } from "@/components/site/PageShell";
-import { ServiceHero } from "@/components/site/ServiceHero";
+import { PageHero, ghostBtn, heroLede } from "@/components/site/PageHero";
+import { Process } from "@/components/site/Process";
 import { ToolAssembly } from "@/components/site/ToolAssembly";
-import { LogoMarquee } from "@/components/site/Marquee";
-import { Services, type ServiceItem } from "@/components/site/Services";
-import { CaseStudies } from "@/components/site/CaseStudies";
 import { Showcase } from "@/components/site/Showcase";
-import { Reviews } from "@/components/site/Reviews";
+import { ClientMarquee } from "@/components/home/Clients";
+import { h2, h3, lede, lightBand, orangeBtn } from "@/components/home/ui";
+import { serviceList, type ServiceSlug } from "@/components/services/ServicePage";
 
 const description =
-  "Custom websites, ERP systems, CRM builds and AI automation, designed to work together.";
+  "AI-powered CRM and ERP systems, RaaS and AI automation, designed to work together.";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
-      { title: "Websites, ERP, CRM & Automation Services | Vertex Tech House" },
+      { title: "AI CRM, ERP & Automation Services | Vertex Tech House" },
       { name: "description", content: description },
       {
         property: "og:title",
-        content: "Websites, ERP, CRM & Automation Services | Vertex Tech House",
+        content: "AI CRM, ERP & Automation Services | Vertex Tech House",
       },
       { property: "og:description", content: description },
       { property: "og:url", content: "https://vertextechhouse.com/services" },
@@ -42,117 +32,119 @@ export const Route = createFileRoute("/services/")({
   component: ServicesPage,
 });
 
-const automation: ServiceItem[] = [
-  {
-    icon: Workflow,
-    title: "n8n Workflow Automation",
-    description:
-      "n8n, Zapier or Make, wired into the tools you already use. We map your process, remove the manual steps, and build flows that just run.",
-  },
-  {
-    icon: PhoneCall,
-    title: "AI Voice Agents",
-    description:
-      "Voice agents that answer inbound calls, qualify leads, book meetings and follow up around the clock, with every call logged to your CRM.",
-  },
-  {
-    icon: Send,
-    title: "Outbound Campaigns",
-    description:
-      "Enriched lead lists, personalised sequences, and automated follow-ups. The right message reaches the right person without anyone touching a keyboard.",
-  },
-  {
-    icon: Bot,
-    title: "AI Chat & Task Agents",
-    description:
-      "Agents that don't just answer questions but take action, from lead qualification to first-line customer support.",
-  },
-  {
-    icon: Network,
-    title: "Multi-agent Systems",
-    description:
-      "Pipelines where several AI agents hand work to each other to research, write, approve and publish without a human in the middle.",
-  },
-  {
-    icon: Terminal,
-    title: "Content Pipelines",
-    description:
-      "From idea to published post on autopilot. Systems that research, draft, format and schedule content across every platform.",
-  },
-];
-
-const crm: ServiceItem[] = [
-  {
-    icon: Database,
-    title: "Custom CRM Builds",
-    description:
-      "A CRM designed around your sales process: your stages, your fields, your rules. No bloated SaaS seats, no features you'll never use.",
-  },
-  {
-    icon: Kanban,
-    title: "Pipeline & Deal Tracking",
-    description:
-      "See every deal, its stage and its next step at a glance. Automatic reminders mean no follow-up is ever forgotten.",
-  },
-  {
-    icon: Inbox,
-    title: "Lead Capture & Routing",
-    description:
-      "Leads from forms, ads, calls and DMs land in your CRM automatically, enriched, scored and routed to the right person in seconds.",
-  },
-  {
-    icon: Plug,
-    title: "Integrations With Your Stack",
-    description:
-      "Email, calendar, WhatsApp, payments and n8n workflows. Your CRM talks to the rest of your tools, so nothing gets typed twice.",
-  },
-  {
-    icon: ChartColumn,
-    title: "Dashboards & Reporting",
-    description:
-      "Live views of revenue, conversion and team activity, without rebuilding a spreadsheet every Monday.",
-  },
-  {
-    icon: ArrowRightLeft,
-    title: "Migration & Onboarding",
-    description:
-      "We move your data out of spreadsheets or your old CRM, clean it up, and train your team so adoption actually sticks.",
-  },
-];
+const icons: Record<ServiceSlug, React.ElementType> = {
+  raas: LayoutGrid,
+  crm: Kanban,
+  erp: Boxes,
+  automation: Workflow,
+};
 
 function ServicesPage() {
   return (
     <PageShell>
-      <ServiceHero />
-      <div className="py-8 md:py-10">
-        <LogoMarquee />
-      </div>
+      <PageHero title="Have us build your system, or start on ours">
+        <p className={heroLede}>
+          Custom CRMs and ERPs shaped around how you work, automation that connects the tools you
+          keep, and RaaS, our ready-made system for Indian businesses. They all share the same data.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <button type="button" className={orangeBtn} {...calTrigger}>
+            Book a call
+          </button>
+          <a href="#demos" className={ghostBtn}>
+            Try the demos
+          </a>
+        </div>
+      </PageHero>
+
+      <section className={cn(lightBand, "pt-10 md:pt-12")}>
+        <ClientMarquee caption="Businesses we've built for" />
+        <div className="mx-auto mt-24 max-w-7xl md:mt-32">
+          <h2 className={h2}>Four ways in, one set of data</h2>
+          <p className={lede}>
+            Start with the part that hurts most. Everything we build shares the same records, so the
+            next piece plugs straight in.
+          </p>
+          <ul className="mt-14 grid gap-4 md:grid-cols-2">
+            {serviceList.map((s, i) => (
+              <li key={s.slug}>
+                <ServiceCard service={s} index={i} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <Showcase />
-      <Services
-        id="crm"
-        eyebrow="CRM"
-        title={
-          <>
-            Your pipeline, <span className="text-[#ff4d31]">finally in one place.</span>
-          </>
-        }
-        subtitle="A CRM built around how your team sells. Every lead, deal and follow-up tracked without anyone typing."
-        items={crm}
-      />
-      <Services
-        id="automation"
-        eyebrow="Automation"
-        title={
-          <>
-            Stop doing work <span className="text-[#ff4d31]">a system can do.</span>
-          </>
-        }
-        subtitle="n8n workflows, AI voice agents and outbound campaigns that handle the repetitive work while you focus on growth."
-        items={automation}
-      />
       <ToolAssembly />
-      <CaseStudies />
-      <Reviews />
+      <Process />
     </PageShell>
+  );
+}
+
+function ServiceCard({
+  service: s,
+  index,
+}: {
+  service: (typeof serviceList)[number];
+  index: number;
+}) {
+  const reduce = useReducedMotion();
+  const Icon = icons[s.slug];
+  return (
+    <Link
+      to="/services/$slug"
+      params={{ slug: s.slug }}
+      className="group flex h-full flex-col rounded-[1.75rem] bg-white p-2 shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-[0_30px_60px_-24px_rgba(0,0,0,0.3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff4d31] dark:bg-neutral-800 dark:ring-white/10"
+    >
+      {/* what you get, as cards dealt onto the table when the card scrolls in */}
+      <div
+        aria-hidden
+        className={cn(
+          "relative flex min-h-72 flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[1.35rem] p-6",
+          index === 0
+            ? "bg-gradient-to-b from-[#ff4d31]/25 to-[#ff4d31]/5"
+            : "bg-gradient-to-b from-neutral-200 to-neutral-50 dark:from-white/10 dark:to-white/[0.02]",
+        )}
+      >
+        <span className="mb-2 grid h-12 w-12 place-items-center rounded-2xl bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] text-white shadow-[0_10px_24px_-8px_rgba(255,77,49,0.9)]">
+          <Icon className="h-5 w-5" />
+        </span>
+        {s.deliverables.slice(0, 3).map((d, i) => (
+          <motion.span
+            key={d.title}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.7 }}
+            transition={{ delay: 0.15 + i * 0.15, type: "spring", stiffness: 260, damping: 22 }}
+            className={cn(
+              "flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-sm font-medium text-neutral-950 shadow-lg shadow-black/10 ring-1 ring-black/5 transition-transform duration-300",
+              [
+                "-rotate-2 group-hover:-translate-x-2",
+                "translate-x-4 rotate-1",
+                "-translate-x-3 -rotate-1 group-hover:translate-x-1",
+              ][i],
+            )}
+          >
+            <Check className="h-4 w-4 text-green-600" />
+            {d.title}
+          </motion.span>
+        ))}
+      </div>
+      <div className="flex flex-1 items-end justify-between gap-6 p-5 pt-6">
+        <div>
+          <h3 className={cn(h3, "md:text-3xl")}>{s.name}</h3>
+          <p className="mt-2 max-w-md leading-relaxed text-neutral-600 dark:text-neutral-400">
+            {s.summary}
+          </p>
+        </div>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-neutral-950 text-white transition-colors group-hover:bg-[#ff4d31] dark:bg-white dark:text-neutral-950">
+          <ArrowRight
+            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </span>
+      </div>
+    </Link>
   );
 }

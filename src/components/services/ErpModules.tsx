@@ -1453,7 +1453,6 @@ export function ErpModules() {
   return (
     <SectionWrap
       id="modules"
-      eyebrow="Modules"
       title={
         <>
           Every department, <span className="text-[#ff4d31]">one system.</span>

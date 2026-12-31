@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Caveat:wght@400;700&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Caveat:wght@400;700&family=Inter:wght@400;500;600&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -57,30 +57,6 @@
   --color-chart-5: var(--chart-5);
   --radius: 0.5rem;
 
-  --animate-star-movement-bottom: star-movement-bottom linear infinite alternate;
-  --animate-star-movement-top: star-movement-top linear infinite alternate;
-
-  @keyframes star-movement-bottom {
-    0% {
-      transform: translate(0%, 0%);
-      opacity: 1;
-    }
-    100% {
-      transform: translate(-100%, 0%);
-      opacity: 0;
-    }
-  }
-
-  @keyframes star-movement-top {
-    0% {
-      transform: translate(0%, 0%);
-      opacity: 1;
-    }
-    100% {
-      transform: translate(100%, 0%);
-      opacity: 0;
-    }
-  }
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -204,77 +180,601 @@
       0 8px 32px -8px rgba(0, 0, 0, 0.5);
   }
 
-  /* liquid glass that fills with the brand orange on hover */
-  .liquid-glass-accent:hover,
-  .dark .liquid-glass-accent:hover {
-    background: #ff4d31;
-    border-color: #ff4d31;
-    color: #fff;
-  }
-
-  @keyframes marquee {
-    0% {
-      transform: translateX(0);
-    }
-
-    100% {
-      transform: translateX(-33.333%);
-    }
-  }
-
-  /* callers repeat their items three times, so one loop moves a third */
-  .animate-marquee {
-    animation: marquee 40s linear infinite;
-  }
-
-  .marquee-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  }
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-fade-up {
-    animation: fade-up 0.8s ease-out both;
-  }
-
   .rounded-x {
     border-radius: 0.75rem;
   }
 }
 
-/* Feature-card icons redraw themselves on hover. Every stroke in a 24px lucide icon is under 100
-   units long, so a 100-unit dash drawn from offset 100 to 0 traces it in. */
-@keyframes icon-draw {
-  from {
-    stroke-dashoffset: 100;
-  }
+/* home page client names, scrolled by translating two copies of the list */
+@keyframes marquee {
   to {
-    stroke-dashoffset: 0;
+    transform: translateX(-50%);
   }
 }
-.group:hover .icon-draw > * {
-  stroke-dasharray: 100;
-  animation: icon-draw 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+
+/* savings calculator sliders: orange fill up to the thumb (--fill), grey track after it */
+.range {
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #ff4d31 var(--fill, 50%),
+    color-mix(in oklab, currentColor 14%, transparent) var(--fill, 50%)
+  );
+  cursor: pointer;
 }
-.group:hover .icon-draw > :nth-child(2) {
-  animation-delay: 0.08s;
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid #ff4d31;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  transition: scale 0.15s;
 }
-.group:hover .icon-draw > :nth-child(n + 3) {
-  animation-delay: 0.16s;
+.range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid #ff4d31;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+}
+.range:active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+.range:focus-visible {
+  outline: 2px solid #ff4d31;
+  outline-offset: 6px;
+}
+
+/* "Features that fit how you earn" on the homepage (service and product bentos), copied from the
+   design file. Scoped under .fx; animation names are prefixed so they can't clash. */
+.fx b {
+  font-weight: 600;
+}
+.fx .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fx .sb {
+  justify-content: space-between;
+}
+.fx .col {
+  display: flex;
+  flex-direction: column;
+}
+.fx .num {
+  font-variant-numeric: tabular-nums;
+}
+.fx .i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fx .av {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  display: block;
+}
+.fx .avs {
+  display: flex;
+}
+.fx .avs .av + .av {
+  margin-left: -9px;
+}
+.fx .avs .av {
+  box-shadow: 0 0 0 2px var(--r, #fff);
+}
+.fx .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.fx .pri {
+  background: linear-gradient(#ff7a5e, #ff4d31 55%);
+  color: #000;
+  box-shadow:
+    inset 0 1px 0 #ffc6b8,
+    0 14px 34px -12px #ff4d31;
+}
+.fx .tile {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#ff8066, #f03e21);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 #ffffff80,
+    0 6px 12px -6px #ff4d31;
+}
+.fx .ph {
+  border-radius: 44px;
+  padding: 9px;
+  background: linear-gradient(135deg, #5b5351, #120f0f 22%, #0a0808 70%, #6b625f);
+  box-shadow:
+    0 0 0 1px #000,
+    0 50px 80px -30px #000c;
+}
+.fx .sc {
+  border-radius: 36px;
+  overflow: hidden;
+  position: relative;
+  background: #faf7f6;
+  color: #0c0a0a;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+.fx .isl {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  margin-left: -39px;
+  border-radius: 99px;
+  background: #000;
+  z-index: 2;
+}
+.fx .itbs {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 99px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fx .itbs::-webkit-scrollbar {
+  display: none;
+}
+.fx .itb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  border-radius: 99px;
+  font-weight: 500;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.fx .itb[aria-pressed="true"] {
+  background: linear-gradient(#ff7a5e, #ff4d31 55%);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 #ffc6b8;
+}
+.fx .bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.fx .c {
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  border: 7px solid #fff;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  background-origin: border-box !important;
+  color: #0c0a0a;
+  box-shadow: 0 30px 60px -46px #3a120a;
+}
+.fx .c h3 {
+  font-size: 25px;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.fx .art {
+  height: 292px;
+  position: relative;
+}
+.fx .tx {
+  padding: 10px 26px 28px;
+}
+.fx .tx p {
+  margin-top: 8px;
+  color: #5d5553;
+  font-size: 16px;
+}
+.fx .s4 {
+  grid-column: span 4;
+}
+.fx .s8 {
+  grid-column: span 8;
+}
+.fx .s5 {
+  grid-column: span 5;
+}
+.fx .s7 {
+  grid-column: span 7;
+}
+.fx .fl {
+  background: #fff;
+  color: #0c0a0a;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px #3a120a0d,
+    0 18px 34px -18px #5c20124d;
+  font-size: 14px;
+  line-height: 1.35;
+}
+@media (max-width: 1000px) {
+  .fx .s4,
+  .fx .s5,
+  .fx .s7,
+  .fx .s8 {
+    grid-column: span 12;
+  }
+}
+@media (max-width: 760px) {
+  .fx .hd {
+    display: none !important;
+  }
+  .fx .sp {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .fx .tx {
+    padding: 8px 16px 20px;
+  }
+}
+@media (max-width: 480px) {
+  .fx .bcd {
+    height: 58px !important;
+  }
+  .fx .dnt {
+    width: 128px !important;
+  }
+  .fx .itbs .itb {
+    padding: 0 12px !important;
+    font-size: 14px !important;
+    gap: 6px;
+  }
+  .fx .itbs .itb svg {
+    display: none;
+  }
+}
+
+@keyframes fx-v1 {
+  0%,
+  3% {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.9;
+  }
+  9%,
+  93% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes fx-v2 {
+  0%,
+  14% {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.9;
+  }
+  20%,
+  93% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes fx-v3 {
+  0%,
+  26% {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.9;
+  }
+  32%,
+  93% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes fx-v4 {
+  0%,
+  38% {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.9;
+  }
+  44%,
+  93% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes fx-v5 {
+  0%,
+  50% {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.9;
+  }
+  56%,
+  93% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+.fx .v1 {
+  animation: fx-v1 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+}
+.fx .v2 {
+  animation: fx-v2 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+}
+.fx .v3 {
+  animation: fx-v3 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+}
+.fx .v4 {
+  animation: fx-v4 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+}
+.fx .v5 {
+  animation: fx-v5 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+}
+@keyframes fx-gx {
+  0%,
+  8% {
+    scale: 0 1;
+  }
+  40%,
+  93% {
+    scale: 1 1;
+  }
+  99%,
+  100% {
+    scale: 0 1;
+  }
+}
+.fx .gx {
+  transform-origin: left;
+  animation: fx-gx 8s cubic-bezier(0.3, 0.8, 0.3, 1) infinite;
+}
+.fx .g2 {
+  animation-delay: 0.35s;
+}
+.fx .g3 {
+  animation-delay: 0.7s;
+}
+@keyframes fx-swb {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  52%,
+  94% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+.fx .swb {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: fx-swb 8s linear infinite;
+}
+@keyframes fx-ty {
+  0%,
+  8% {
+    clip-path: inset(0 100% 0 0);
+  }
+  42%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.fx .ty {
+  display: inline-block;
+  animation: fx-ty 8s steps(30) infinite;
+}
+@keyframes fx-pr {
+  0%,
+  45% {
+    scale: 1;
+  }
+  48% {
+    scale: 0.92;
+  }
+  52%,
+  100% {
+    scale: 1;
+  }
+}
+.fx .pr {
+  animation: fx-pr 8s ease infinite;
+}
+@keyframes fx-tap {
+  0%,
+  42% {
+    opacity: 0;
+    scale: 1.7;
+  }
+  47% {
+    opacity: 0.75;
+    scale: 1;
+  }
+  52% {
+    opacity: 0;
+    scale: 1.5;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+.fx .tap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  animation: fx-tap 8s ease infinite;
+}
+@keyframes fx-sh {
+  0%,
+  30% {
+    translate: -140% 0;
+  }
+  55%,
+  100% {
+    translate: 340% 0;
+  }
+}
+.fx .sh {
+  overflow: hidden;
+}
+.fx .sh::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  background: linear-gradient(100deg, #fff0, #ffffff80, #fff0);
+  animation: fx-sh 4s ease-in-out infinite;
+  translate: -140% 0;
+}
+@keyframes fx-ft {
+  to {
+    translate: 0 -9px;
+  }
+}
+.fx .ft {
+  animation: fx-ft 3.4s ease-in-out infinite alternate;
+}
+@keyframes fx-arc {
+  0%,
+  4% {
+    stroke-dasharray: 0 264;
+  }
+  34%,
+  93% {
+    stroke-dasharray: var(--d);
+  }
+  99%,
+  100% {
+    stroke-dasharray: 0 264;
+  }
+}
+.fx .arc {
+  animation: fx-arc 8s cubic-bezier(0.3, 0.8, 0.3, 1) infinite;
+}
+@keyframes fx-scn {
+  to {
+    translate: 0 92px;
+  }
+}
+.fx .scn {
+  animation: fx-scn 1.7s ease-in-out infinite alternate;
+}
+@keyframes fx-rd {
+  0%,
+  6% {
+    translate: 0 0;
+  }
+  28% {
+    translate: 86px 0;
+  }
+  44% {
+    translate: 86px -52px;
+  }
+  66%,
+  94% {
+    translate: 150px -52px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+.fx .rd {
+  animation: fx-rd 8s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .group:hover .icon-draw > * {
-    animation: none;
+  .fx .v1,
+  .fx .v2,
+  .fx .v3,
+  .fx .v4,
+  .fx .v5,
+  .fx .gx,
+  .fx .swb,
+  .fx .ty,
+  .fx .pr,
+  .fx .tap,
+  .fx .sh::after,
+  .fx .ft,
+  .fx .arc,
+  .fx .scn,
+  .fx .rd {
+    animation: none !important;
   }
 }

@@ -7,7 +7,6 @@ import {
   Boxes,
   ArrowRight,
   Check,
-  Globe,
   Kanban,
   Lock,
   MousePointerClick,
@@ -18,18 +17,16 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import type { ServiceSlug } from "@/components/services/ServicePage";
-import { SectionGlow } from "./SectionGlow";
 import { Fit, type ScreenProps } from "@/components/showcase/kit";
-import { WebsiteApp } from "@/components/showcase/WebsiteApp";
 import { ErpApp } from "@/components/showcase/ErpApp";
 import { CrmApp } from "@/components/showcase/CrmApp";
 import { AutomationApp } from "@/components/showcase/AutomationApp";
 
 /**
- * Portfolio ("our edge"): one laptop, four builds, each a working app you can click
+ * Live demos (/services#demos): one laptop, three builds, each a working app you can click
  * through (screens live in components/showcase). On phones it becomes a phone frame showing
  * each app's mobile layout. Automation uses real n8n screenshots.
- * TODO(content): Website/ERP/CRM are demo builds for a sample client ("Northline"); swap in
+ * TODO(content): ERP/CRM are demo builds for a sample client ("Northline"); swap in
  * real client work when it can be shown.
  */
 
@@ -47,23 +44,7 @@ type Project = {
 
 /* ---------------- data ---------------- */
 
-const projects: Project[] = [
-  {
-    key: "website",
-    label: "Website",
-    icon: Globe,
-    host: "northline.studio",
-    title: "Websites that feed your pipeline",
-    summary:
-      "Fast, SEO-ready sites where every enquiry, booking and chat lands in your CRM, tagged and assigned.",
-    points: [
-      "Built for speed and search from day one",
-      "Forms and bookings flow straight into the CRM",
-      "Content you can edit yourself",
-    ],
-    stack: ["React", "Tailwind", "CMS", "Cal.com"],
-    Screen: WebsiteApp,
-  },
+export const demos: Project[] = [
   {
     key: "erp",
     label: "ERP",
@@ -201,7 +182,7 @@ export function Device({
 
 /** One project's app in its device, on its own (used by the service pages). */
 export function LiveApp({ app }: { app: ServiceSlug }) {
-  const p = projects.find((x) => x.key === app)!;
+  const p = demos.find((x) => x.key === app)!;
   const [path, setPath] = useState("/");
   const phone = useIsMobile();
   return (
@@ -217,40 +198,37 @@ export function Showcase() {
   const [active, setActive] = useState(0);
   const [path, setPath] = useState("/");
   const phone = useIsMobile();
-  const p = projects[active];
+  const p = demos[active];
 
   return (
     <section
-      id="portfolio"
-      className="relative w-full overflow-hidden bg-white px-4 py-12 sm:px-6 md:px-8 md:py-20 dark:bg-black"
+      id="demos"
+      className="relative z-10 -mt-10 w-full scroll-mt-24 rounded-t-[2.5rem] bg-neutral-100 px-4 pt-20 pb-28 sm:px-6 md:-mt-12 md:rounded-t-[3rem] md:px-8 md:pt-28 md:pb-36 dark:bg-neutral-950"
     >
-      <SectionGlow />
-      <div className="relative mx-auto max-w-7xl">
-        <div className="flex flex-col items-center text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-neutral-200/70 bg-white/60 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-600 uppercase backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d31]" />
-            Portfolio
-          </span>
-          <h2 className="mt-6 text-4xl font-bold tracking-tight text-neutral-950 md:text-5xl lg:text-7xl dark:text-white">
-            Our edge, <span className="text-[#ff4d31]">in production.</span>
+      <div className="mx-auto max-w-7xl">
+        <div className="text-center">
+          <h2 className="text-center text-4xl leading-[1.05] font-medium tracking-[-0.045em] text-balance text-neutral-950 sm:text-5xl md:text-[4rem] dark:text-white">
+            Click through them before you call
           </h2>
-          <p className="mt-6 max-w-2xl text-lg font-medium text-neutral-600 md:text-xl dark:text-neutral-400">
-            Websites, ERPs, CRMs and automations we've designed, built and shipped.
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-balance text-neutral-600 dark:text-neutral-400">
+            Working demos of the CRM, ERP and automation we build, filled with sample data. Open
+            records, move deals and switch screens.
           </p>
-
+        </div>
+        <div>
           {/* tabs */}
           <div
             role="tablist"
-            className="liquid-glass mt-10 inline-flex flex-wrap justify-center gap-1 rounded-2xl border border-neutral-200/70 p-1 dark:border-white/10 dark:!bg-white/[0.03]"
+            className="mx-auto mt-10 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full bg-white p-1 shadow-sm ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10"
           >
-            {projects.map((x, i) => (
+            {demos.map((x, i) => (
               <button
                 key={x.key}
                 role="tab"
                 aria-selected={i === active}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "relative flex items-center gap-2 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors sm:px-4 sm:text-sm",
+                  "relative flex items-center gap-2 rounded-full px-3 py-2 text-[13px] font-semibold transition-colors sm:px-5 sm:text-sm",
                   i === active
                     ? "text-white dark:text-neutral-950"
                     : "text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white",
@@ -259,7 +237,7 @@ export function Showcase() {
                 {i === active && (
                   <motion.span
                     layoutId="showcase-tab"
-                    className="absolute inset-0 rounded-xl bg-neutral-950 dark:bg-white"
+                    className="absolute inset-0 rounded-full bg-neutral-950 dark:bg-white"
                     transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   />
                 )}
@@ -318,7 +296,7 @@ export function Showcase() {
                 params={{ slug: p.key }}
                 className="group mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-950 transition-colors hover:text-[#ff4d31] dark:text-white"
               >
-                Explore the {p.label === "Website" ? "website" : p.label} service
+                Explore the {p.label} service
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </motion.div>

@@ -1,104 +1,163 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MessageCircle } from "lucide-react";
-import { Logo } from "./Logo";
-import { cn } from "@/lib/utils";
-import { EMAIL, WHATSAPP_URL } from "@/lib/contact";
+import type * as React from "react";
+import { ArrowUp, Mail, MessageCircle } from "lucide-react";
+import { Logo, LogoLockup } from "./Logo";
+import { BROCHURE, EMAIL, PHONE, WHATSAPP_URL } from "@/lib/contact";
 import { serviceList } from "@/components/services/ServicePage";
 
-const linkClass =
-  "text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-[#ff4d31] dark:hover:text-[#ff4d31] transition-colors";
+export type ClosingCTA = { title?: React.ReactNode; subtitle?: string };
 
-const footerLinks = [
-  { label: "Our Work", href: "/#our-work" },
-  { label: "Why Us", href: "/#why-choose-us" },
-  { label: "Reviews", href: "/#reviews" },
-];
+// TODO(content): confirm the office address (taken from the design PDF).
+const ADDRESS = "302, Amulya Complex, Bhudarpura Road, Ambawadi, Ahmedabad, Gujarat 380006";
 
-// TODO(brand): swap for Vertex Tech House LinkedIn / Instagram once they exist.
-const socialLinks = [
-  { icon: MessageCircle, href: WHATSAPP_URL, label: "WhatsApp" },
-  { icon: Mail, href: `mailto:${EMAIL}`, label: "Email" },
-];
+const heading = "text-sm text-neutral-400";
+const link = "text-[15px] font-medium text-white transition-colors hover:text-[#ff4d31]";
 
-export function Footer() {
+/**
+ * Black closing band on every page: the orange "book a call" card, the site links, and the
+ * company name set large across the bottom. Pages can swap the card's heading and subtitle.
+ */
+export function Footer({
+  title = "See your business as one system",
+  subtitle = "Book a free discovery call. We'll map your current process and show you exactly what we'd build.",
+}: ClosingCTA) {
   return (
-    <footer className="w-full px-4 pb-6 pt-12">
-      <div
-        className={cn(
-          "relative mx-auto max-w-7xl rounded-2xl border border-white/20 dark:border-white/10 px-6 py-8 md:px-12 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden",
-          "liquid-glass backdrop-blur-xl",
-        )}
-      >
-        {/* ambient background */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(59,130,246,0.08), transparent 70%)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neutral-300/60 dark:via-white/10 to-transparent"
-        />
-
-        {/* Logo & Text */}
-        <div className="flex items-center gap-3">
-          <Logo className="h-10 w-10 md:h-12 md:w-12" />
-          <span className="text-xl md:text-2xl font-bold tracking-tighter text-neutral-900 dark:text-white">
-            VERTEX TECH HOUSE
-          </span>
-        </div>
-
-        {/* Links */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:gap-x-8">
-          {serviceList.map((s) => (
-            <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className={linkClass}>
-              {s.label}
-            </Link>
-          ))}
-          {footerLinks.map((link) => (
-            <a key={link.label} href={link.href} className={linkClass}>
-              {link.label}
-            </a>
-          ))}
-        </div>
-
-        {/* Socials */}
-        <div className="flex items-center gap-4">
-          {socialLinks.map((social) => (
+    <footer
+      id="contact"
+      className="dark relative z-10 -mt-10 scroll-mt-16 overflow-hidden rounded-t-[2.5rem] bg-black px-4 pt-10 text-white sm:px-6 md:-mt-12 md:rounded-t-[3rem] md:px-8 md:pt-12"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#ff4d31] bg-[linear-gradient(110deg,rgba(255,255,255,0.22),transparent_55%)] p-8 text-neutral-950 sm:p-12 md:p-14">
+          <Logo className="pointer-events-none absolute top-1/2 -right-20 hidden h-[135%] w-auto -translate-y-1/2 opacity-[0.12] brightness-0 md:block" />
+          <h2 className="relative max-w-[13ch] text-4xl leading-[1.02] font-medium tracking-[-0.05em] sm:text-5xl md:text-[4rem] [&_span]:text-white">
+            {title}
+          </h2>
+          <p className="relative mt-5 max-w-md text-lg leading-relaxed text-neutral-950/80">
+            {subtitle}
+          </p>
+          <div className="relative mt-8 flex flex-wrap gap-3">
             <a
-              key={social.label}
-              href={social.href}
-              aria-label={social.label}
-              target={social.href.startsWith("http") ? "_blank" : undefined}
+              href={WHATSAPP_URL}
+              target="_blank"
               rel="noopener noreferrer"
-              className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 dark:border-neutral-800 bg-white/50 dark:bg-white/[0.02] text-neutral-600 dark:text-neutral-400 hover:border-orange-500/50 hover:text-[#ff4d31] dark:hover:text-[#ff4d31] transition-all duration-300"
+              className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-neutral-800"
             >
-              <social.icon className="h-5 w-5" />
-              {/* Hover Glow */}
-              <div className="absolute inset-0 rounded-full bg-orange-500/10 blur-md opacity-0 group-hover:opacity-100 transition-opacity" />
+              <MessageCircle className="h-4 w-4" aria-hidden />
+              Book on WhatsApp
             </a>
-          ))}
+            <a
+              href={`mailto:${EMAIL}`}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-semibold text-neutral-950 transition-colors hover:bg-neutral-100"
+            >
+              <Mail className="h-4 w-4" aria-hidden />
+              Email us
+            </a>
+          </div>
         </div>
 
-        {/* Bottom decorative line for mobile */}
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-neutral-300/30 dark:via-white/10 to-transparent md:hidden" />
+        <div className="mt-14 grid gap-10 sm:grid-cols-2 md:grid-cols-12">
+          <div className="sm:col-span-2 md:col-span-4">
+            <LogoLockup />
+            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-neutral-400">
+              The AI operating system for your business. Custom CRM and ERP, designed and built in
+              Ahmedabad.
+            </p>
+          </div>
+
+          <nav aria-label="Platform" className="md:col-span-2">
+            <h2 className={heading}>Platform</h2>
+            <ul className="mt-4 space-y-3">
+              {serviceList.map((s) => (
+                <li key={s.slug}>
+                  <Link to="/services/$slug" params={{ slug: s.slug }} className={link}>
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a href="/#ai" className={link}>
+                  Ask AI
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Company" className="md:col-span-3">
+            <h2 className={heading}>Company</h2>
+            <ul className="mt-4 space-y-3">
+              <li>
+                <a href="/#about" className={link}>
+                  About us
+                </a>
+              </li>
+              <li>
+                <Link to="/portfolio" className={link}>
+                  Portfolio
+                </Link>
+              </li>
+              <li>
+                <a href="/#industries" className={link}>
+                  Industries
+                </a>
+              </li>
+              <li>
+                <a href="/#savings" className={link}>
+                  Savings calculator
+                </a>
+              </li>
+              <li>
+                <a href={BROCHURE.href} download={BROCHURE.download} className={link}>
+                  Company profile (PDF)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://vertexmediahouse.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={link}
+                >
+                  Vertex Media House ↗<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="md:col-span-3">
+            <h2 className={heading}>Contact</h2>
+            <ul className="mt-4 space-y-3">
+              <li>
+                <a href={`tel:${PHONE.replace(/\s/g, "")}`} className={link}>
+                  {PHONE}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${EMAIL}`} className={`${link} break-all`}>
+                  {EMAIL}
+                </a>
+              </li>
+              <li className="text-[15px] leading-relaxed text-neutral-400">{ADDRESS}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-14 flex items-center justify-between border-t border-white/10 pt-6 text-sm text-neutral-400">
+          <p>© {new Date().getFullYear()} Vertex Tech House</p>
+          <a href="#" className="group flex items-center gap-3 text-white">
+            Back to top
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-white/20">
+              <ArrowUp className="h-4 w-4" aria-hidden />
+            </span>
+          </a>
+        </div>
       </div>
 
-      {/* Copyright */}
-      <div className="mt-8 text-center text-xs text-neutral-400 dark:text-neutral-600">
-        © {new Date().getFullYear()} Vertex Tech House. All rights reserved.{" "}
-        <a
-          href="https://vertexmediahouse.com"
-          target="_blank"
-          rel="noopener"
-          className="hover:text-[#ff4d31] transition-colors"
-        >
-          Need video editing? Visit Vertex Media House ↗
-        </a>
-      </div>
+      <p
+        aria-hidden
+        className="mt-10 pb-8 text-center text-[clamp(2.5rem,11.5vw,10.5rem)] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap select-none md:pb-12"
+      >
+        Vertex Tech House
+      </p>
     </footer>
   );
 }

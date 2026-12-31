@@ -474,7 +474,6 @@ const steps: Step[] = [
 export function AutomationBuild() {
   return (
     <BuildStack
-      eyebrow="How we automate"
       title={
         <>
           From manual process <span className="text-[#ff4d31]">to running on its own.</span>

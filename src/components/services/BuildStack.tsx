@@ -191,12 +191,10 @@ function Features({ s }: { s: Step }) {
 }
 
 export function BuildStack({
-  eyebrow,
   title,
   subtitle,
   steps,
 }: {
-  eyebrow: string;
   title: React.ReactNode;
   subtitle: string;
   steps: Step[];
@@ -213,7 +211,7 @@ export function BuildStack({
   };
 
   return (
-    <SectionWrap id="modules" eyebrow={eyebrow} title={title} subtitle={subtitle}>
+    <SectionWrap id="modules" title={title} subtitle={subtitle}>
       <div ref={col}>
         {steps.map((s, i) => (
           <div

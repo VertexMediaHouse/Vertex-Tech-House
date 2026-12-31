@@ -76,14 +76,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
       // SEO TITLE (50–60 chars optimized)
       {
-        title: "Vertex Tech House | Websites, ERP, CRM & AI Automation",
+        title: "Vertex Tech House | AI-Powered CRM, ERP & RaaS",
       },
 
       // META DESCRIPTION (service + keyword aligned)
       {
         name: "description",
         content:
-          "Custom websites, ERP systems, CRM builds and AI automation. Vertex Tech House builds the systems that run your business 24/7.",
+          "AI-powered CRM and ERP systems, RaaS and AI automation. Vertex Tech House builds the systems that run your business 24/7.",
       },
 
       { name: "author", content: "Vertex Tech House" },
@@ -92,18 +92,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "keywords",
         content:
-          "website development, custom ERP development, custom CRM development, AI automation, n8n automation, AI voice agents, business automation agency",
+          "AI CRM, AI ERP, RaaS, custom ERP development, custom CRM development, AI automation, n8n automation, AI voice agents, business automation agency",
       },
 
       // OPEN GRAPH
       // TODO(brand): add og:image / twitter:image once a Vertex Tech House share image exists.
       {
         property: "og:title",
-        content: "Vertex Tech House | Websites, ERP, CRM & AI Automation",
+        content: "Vertex Tech House | AI-Powered CRM, ERP & RaaS",
       },
       {
         property: "og:description",
-        content: "Websites, ERPs, custom CRMs and AI automation for scaling businesses.",
+        content: "AI-powered CRMs, ERPs, RaaS and automation for scaling businesses.",
       },
       { property: "og:type", content: "website" },
       {
@@ -115,11 +115,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Vertex Tech House | Websites, ERP, CRM & Automation",
+        content: "Vertex Tech House | AI-Powered CRM, ERP & RaaS",
       },
       {
         name: "twitter:description",
-        content: "Websites, ERPs, custom CRMs and AI automation for scaling businesses.",
+        content: "AI-powered CRMs, ERPs, RaaS and automation for scaling businesses.",
       },
     ],
 
@@ -162,7 +162,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         {/* TODO(analytics): add the Vertex Tech House GA4 tag here (VMH's G-CTXV9P8T4C removed on purpose). */}
 

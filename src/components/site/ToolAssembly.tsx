@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type * as React from "react";
 import {
@@ -13,7 +14,6 @@ import { ArrowRight, CalendarDays, Mail, Sheet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { calTrigger } from "@/lib/contact";
 import { Logo } from "./Logo";
-import { SectionGlow } from "./SectionGlow";
 import { BrandIcons } from "@/components/animation/BrandIcons";
 
 /**
@@ -171,27 +171,18 @@ export function ToolAssembly() {
     <section
       ref={ref}
       id="one-system"
-      className={reduce ? "relative w-full" : "relative h-[170vh] w-full md:h-[200vh]"}
+      className={`z-10 -mt-10 rounded-t-[2.5rem] bg-white md:-mt-12 md:rounded-t-[3rem] dark:bg-neutral-900 ${reduce ? "relative w-full" : "relative h-[170vh] w-full md:h-[200vh]"}`}
     >
       <div
         className={`flex flex-col items-center overflow-hidden px-4 pt-28 pb-8 sm:px-6 md:pt-32 ${
           reduce ? "min-h-[100svh]" : "sticky top-0 h-[100svh]"
         }`}
       >
-        {/* blue glow + hairline at the top, same as the other sections (stays put while pinned) */}
-        <SectionGlow />
-
-        {/* section chip, same style as the other sections */}
-        <span className="relative z-10 mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-200/70 bg-white/60 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-600 uppercase backdrop-blur-md dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d31]" />
-          Integrations
-        </span>
-
         {/* headline: problem → answer */}
         <div className="relative z-10 grid w-full max-w-4xl text-center">
           <motion.h2
             style={{ opacity: lineA, y: lineAY }}
-            className="col-start-1 row-start-1 text-4xl leading-[1.02] font-extrabold tracking-tighter text-neutral-950 sm:text-5xl lg:text-6xl dark:text-white"
+            className="col-start-1 row-start-1 text-4xl leading-[1.02] font-medium tracking-[-0.045em] text-neutral-950 sm:text-5xl lg:text-[4rem] dark:text-white"
           >
             Your business runs on 8 tools{" "}
             <span className="text-neutral-400 dark:text-neutral-500">
@@ -201,7 +192,7 @@ export function ToolAssembly() {
           <motion.p
             aria-hidden
             style={{ opacity: lineB, y: lineBY }}
-            className="col-start-1 row-start-1 text-4xl leading-[1.02] font-extrabold tracking-tighter text-neutral-950 sm:text-5xl lg:text-6xl dark:text-white"
+            className="col-start-1 row-start-1 text-4xl leading-[1.02] font-medium tracking-[-0.045em] text-neutral-950 sm:text-5xl lg:text-[4rem] dark:text-white"
           >
             Vertex makes them <span className="text-[#ff4d31]">one system.</span>
           </motion.p>
@@ -280,18 +271,18 @@ export function ToolAssembly() {
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <Button
-              className="group h-auto rounded-xl bg-[#ff4d31] px-6 py-3 text-base text-white hover:bg-[#e8462c]"
+              className="group h-auto rounded-xl bg-neutral-900 px-6 py-3 text-base text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
               {...calTrigger}
             >
-              Book a Call
+              Book a call
               <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Button>
             <Button
               asChild
               variant="outline"
-              className="h-auto liquid-glass rounded-xl border-neutral-300 bg-transparent px-6 py-3 text-base dark:border-neutral-700"
+              className="h-auto rounded-xl border-neutral-300 bg-transparent px-6 py-3 text-base dark:border-neutral-700"
             >
-              <a href="#case-studies">See Our Work</a>
+              <Link to="/portfolio">See the work</Link>
             </Button>
           </div>
         </motion.div>
