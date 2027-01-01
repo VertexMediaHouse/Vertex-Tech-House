@@ -62,7 +62,7 @@ function PortfolioPage() {
         </p>
       </PageHero>
 
-      <section className={cn(lightBand, "bg-[#f3eeec] dark:bg-neutral-950")}>
+      <section className={cn(lightBand, "bg-cream-100 dark:bg-neutral-950")}>
         <div className="mx-auto max-w-7xl">
           <div
             role="group"

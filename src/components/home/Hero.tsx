@@ -5,6 +5,7 @@ import { calTrigger } from "@/lib/contact";
 import { Fit } from "@/components/showcase/kit";
 import { ErpApp } from "@/components/showcase/ErpApp";
 import { orangeBtn } from "./ui";
+import { DrawTile } from "@/components/site/DrawTile";
 
 /*
  * Home hero: the promise, the five things the system runs, and the system itself: the same live
@@ -51,9 +52,9 @@ export function Hero() {
                 key={label}
                 className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 py-1.5 pr-5 pl-1.5 text-[17px] font-medium"
               >
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] shadow-[0_4px_14px_-4px_rgba(255,77,49,0.9)] ring-1 ring-white/25">
+                <DrawTile className="grid h-9 w-9 place-items-center rounded-full tile-cream">
                   <Icon className="h-4.5 w-4.5" aria-hidden />
-                </span>
+                </DrawTile>
                 {label}
               </li>
             ))}
@@ -104,7 +105,7 @@ export function Hero() {
             className="relative hidden md:block lg:w-[82%]"
           >
             <div className="rounded-[1.25rem] bg-white/[0.06] p-1.5 shadow-[0_40px_120px_-30px_rgba(0,0,0,1)] ring-1 ring-white/10">
-              <div className="overflow-hidden rounded-[0.9rem]">
+              <div className="overflow-hidden rounded-[0.9rem] [&_.overflow-y-auto]:overflow-hidden">
                 <Fit>
                   <ErpApp onPath={noop} />
                 </Fit>
@@ -118,7 +119,7 @@ export function Hero() {
             className="relative mx-auto w-full max-w-[330px] md:hidden lg:absolute lg:right-0 lg:-bottom-12 lg:block lg:w-[17rem] xl:w-[19rem]"
           >
             <div className="rounded-[46px] bg-neutral-900 p-[9px] shadow-[0_40px_100px_-20px_rgba(0,0,0,1)] ring-1 ring-white/15">
-              <div className="overflow-hidden rounded-[38px] bg-white">
+              <div className="overflow-hidden rounded-[38px] bg-white [&_.overflow-y-auto]:overflow-hidden">
                 <div className="relative flex h-10 items-center justify-between px-7 text-[12px] font-semibold text-neutral-900">
                   <span>9:41</span>
                   <span className="absolute top-2.5 left-1/2 h-[22px] w-[84px] -translate-x-1/2 rounded-full bg-neutral-900" />

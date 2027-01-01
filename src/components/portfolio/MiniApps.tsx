@@ -20,6 +20,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/site/Logo";
 import { projectImage, type Project } from "./projects";
+import { DrawTile } from "@/components/site/DrawTile";
 
 /*
  * Small "running" screens for the login-only builds on /portfolio. Client records are private, so
@@ -217,9 +218,9 @@ function ListScreen({ title, active, rows }: { title: string; active?: number; r
       <ul className="divide-y divide-neutral-200">
         {rows.map(([Icon, name, sub, state, tone], i) => (
           <motion.li key={name} {...rowIn(i)} className="flex items-center gap-3 py-2.5 sm:py-3">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] text-white">
+            <DrawTile className="grid h-8 w-8 shrink-0 place-items-center rounded-lg tile-cream">
               <Icon aria-hidden className="h-4 w-4" />
-            </span>
+            </DrawTile>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[13px] font-semibold sm:text-sm">{name}</span>
               <span className="block truncate text-[11px] text-neutral-500 sm:text-xs">{sub}</span>
@@ -266,9 +267,9 @@ function LuxerefyApp() {
             key={name}
             className="flex items-center gap-3 border-b border-neutral-200 py-2.5 last:border-0 sm:py-3.5"
           >
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] text-white">
+            <DrawTile className="grid h-8 w-8 shrink-0 place-items-center rounded-lg tile-cream">
               <Icon className="h-4 w-4" aria-hidden />
-            </span>
+            </DrawTile>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[13px] font-semibold sm:text-sm">{name}</span>
               <span className="block truncate text-[11px] text-neutral-500 sm:text-xs">{sub}</span>

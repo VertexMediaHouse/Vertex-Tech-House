@@ -11,6 +11,7 @@ import { Showcase } from "@/components/site/Showcase";
 import { ClientMarquee } from "@/components/home/Clients";
 import { h2, h3, lede, lightBand, orangeBtn } from "@/components/home/ui";
 import { serviceList, type ServiceSlug } from "@/components/services/ServicePage";
+import { DrawTile } from "@/components/site/DrawTile";
 
 const description =
   "AI-powered CRM and ERP systems, RaaS and AI automation, designed to work together.";
@@ -66,9 +67,9 @@ function ServicesPage() {
             next piece plugs straight in.
           </p>
           <ul className="mt-14 grid gap-4 md:grid-cols-2">
-            {serviceList.map((s, i) => (
+            {serviceList.map((s) => (
               <li key={s.slug}>
-                <ServiceCard service={s} index={i} />
+                <ServiceCard service={s} />
               </li>
             ))}
           </ul>
@@ -82,13 +83,7 @@ function ServicesPage() {
   );
 }
 
-function ServiceCard({
-  service: s,
-  index,
-}: {
-  service: (typeof serviceList)[number];
-  index: number;
-}) {
+function ServiceCard({ service: s }: { service: (typeof serviceList)[number] }) {
   const reduce = useReducedMotion();
   const Icon = icons[s.slug];
   return (
@@ -102,14 +97,12 @@ function ServiceCard({
         aria-hidden
         className={cn(
           "relative flex min-h-72 flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[1.35rem] p-6",
-          index === 0
-            ? "bg-gradient-to-b from-[#ff4d31]/25 to-[#ff4d31]/5"
-            : "bg-gradient-to-b from-neutral-200 to-neutral-50 dark:from-white/10 dark:to-white/[0.02]",
+          "bg-gradient-to-b from-cream-200 to-cream-50 dark:from-white/10 dark:to-white/[0.02]",
         )}
       >
-        <span className="mb-2 grid h-12 w-12 place-items-center rounded-2xl bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] text-white shadow-[0_10px_24px_-8px_rgba(255,77,49,0.9)]">
+        <DrawTile className="mb-2 grid h-12 w-12 place-items-center rounded-2xl tile-cream">
           <Icon className="h-5 w-5" />
-        </span>
+        </DrawTile>
         {s.deliverables.slice(0, 3).map((d, i) => (
           <motion.span
             key={d.title}

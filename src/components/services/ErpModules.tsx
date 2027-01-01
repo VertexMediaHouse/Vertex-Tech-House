@@ -1397,7 +1397,7 @@ function ModuleCard({ m }: { m: Module }) {
       <div className="flex min-h-0 flex-1" aria-hidden>
         <aside className="w-36 shrink-0 border-r border-black/5 bg-neutral-50 p-2 max-lg:hidden dark:border-white/5 dark:bg-neutral-950/60">
           <div className="mb-3 flex items-center gap-2 px-2 pt-1">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#ff4d31] text-[11px] font-bold text-white">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-neutral-950 text-[11px] font-bold text-white dark:bg-white dark:text-neutral-950">
               N
             </span>
             <span className={cn("text-[11px]", strong)}>Northline</span>

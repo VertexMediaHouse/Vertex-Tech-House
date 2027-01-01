@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import type * as React from "react";
 import {
   ArrowLeft,
@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { darkBand, h2, lede } from "./ui";
+import { DrawTile } from "@/components/site/DrawTile";
 
 /*
  * Black band: pick an industry, see what we'd build for it, one sample record, and how a job
@@ -222,18 +223,29 @@ const industries: Industry[] = [
 ];
 
 const fills = ["bg-neutral-950", "bg-[#ff4d31]", "bg-[#ff4d31]/60", "bg-[#ff4d31]/30"];
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Industries() {
   const [active, setActive] = useState(0);
+  // 1 = moving right through the list, -1 = left; new content slides in from that side.
+  // 0 until the first pick, so the panel renders in place on page load.
+  const [dir, setDir] = useState(0);
+  const still = useReducedMotion() || dir === 0;
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const n = industries.length;
   const go = (i: number, focus = false) => {
     const next = (i + n) % n;
+    setDir(i > active ? 1 : -1);
     setActive(next);
     tabs.current[next]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     if (focus) tabs.current[next]?.focus();
   };
   const ind = industries[active];
+  const enter = (delay: number) => ({
+    initial: still ? false : { opacity: 0, x: dir * 32 },
+    animate: { opacity: 1, x: 0 },
+    transition: { duration: 0.5, delay, ease },
+  });
 
   return (
     <section id="industries" className={cn(darkBand, "scroll-mt-16")}>
@@ -298,8 +310,8 @@ export function Industries() {
           aria-labelledby={`ind-tab-${active}`}
           className="mt-6 rounded-[2rem] border border-white/10 bg-neutral-900/70 p-3"
         >
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div className="p-4 sm:p-6 lg:p-8">
+          <div key={ind.name} className="grid gap-6 lg:grid-cols-2">
+            <motion.div className="p-4 sm:p-6 lg:p-8" {...enter(0)}>
               <h3 className="max-w-md text-3xl leading-[1.08] font-medium tracking-[-0.04em] text-balance md:text-[2.75rem]">
                 {ind.title}
               </h3>
@@ -312,9 +324,12 @@ export function Industries() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col justify-center gap-3 rounded-[1.5rem] bg-[radial-gradient(ellipse_at_70%_100%,rgba(255,77,49,0.7),rgba(255,77,49,0.12)_55%,transparent_80%)] p-4 sm:p-8">
+            <motion.div
+              {...enter(0.08)}
+              className="flex flex-col justify-center gap-3 rounded-[1.5rem] bg-[radial-gradient(ellipse_at_70%_100%,rgba(255,77,49,0.7),rgba(255,77,49,0.12)_55%,transparent_80%)] p-4 sm:p-8"
+            >
               <figure className="rounded-2xl bg-white p-4 text-neutral-950 sm:p-5">
                 <figcaption className="flex items-baseline justify-between gap-4">
                   <span className="font-semibold">{ind.record.title}</span>
@@ -324,12 +339,11 @@ export function Industries() {
                   {ind.record.stages.map(([l, sub, pct], i) => (
                     <li key={l}>
                       <span className="flex h-24 items-end overflow-hidden rounded-xl bg-neutral-100 sm:h-28">
-                        <span
-                          className={cn(
-                            "block w-full rounded-xl transition-[height] duration-500",
-                            fills[i],
-                          )}
-                          style={{ height: `${pct}%` }}
+                        <motion.span
+                          className={cn("block w-full rounded-xl", fills[i])}
+                          initial={still ? false : { height: 0 }}
+                          animate={{ height: `${pct}%` }}
+                          transition={{ duration: 0.7, delay: 0.25 + i * 0.07, ease }}
                         />
                       </span>
                       <span className="mt-2 block truncate text-[13px] font-semibold">{l}</span>
@@ -339,12 +353,12 @@ export function Industries() {
                 </ul>
               </figure>
               <p className="flex items-center gap-3 rounded-2xl bg-black/80 p-3 text-sm font-medium">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#ff4d31]">
+                <DrawTile className="grid h-8 w-8 shrink-0 place-items-center rounded-lg tile-cream">
                   <Sparkles className="h-4 w-4" aria-hidden />
-                </span>
+                </DrawTile>
                 {ind.note}
               </p>
-            </div>
+            </motion.div>
           </div>
 
           <Flow key={active} steps={ind.flow} />

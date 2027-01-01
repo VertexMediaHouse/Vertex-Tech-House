@@ -4,6 +4,7 @@ import { ArrowUpRight, Calendar, Check, Sparkles, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/site/Logo";
 import { darkBand, h2, useStream } from "./ui";
+import { DrawTile } from "@/components/site/DrawTile";
 
 /*
  * Black band: Ask AI answering from live data (pick a question to see its answer), then the voice
@@ -143,9 +144,9 @@ export function AskAI() {
             <div className="rounded-[1.4rem] bg-white text-neutral-950">
               <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-3.5">
                 <p className="flex items-center gap-2 font-semibold">
-                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#ff4d31] text-white">
+                  <DrawTile className="grid h-7 w-7 place-items-center rounded-lg tile-cream">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden />
-                  </span>
+                  </DrawTile>
                   Ask AI
                 </p>
                 <span className="text-xs text-neutral-500">Sample data</span>
@@ -252,16 +253,16 @@ export function AskAI() {
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <VoiceCard />
 
-          <article className="relative flex flex-col overflow-hidden rounded-[2rem] bg-white bg-gradient-to-b from-[#ff4d31]/15 to-white to-70% p-6 text-neutral-950 sm:p-8">
+          <article className="relative flex flex-col overflow-hidden rounded-[2rem] bg-white bg-gradient-to-b from-cream-100 to-white to-70% p-6 text-neutral-950 sm:p-8">
             <span
               aria-hidden
-              className="absolute inset-x-0 top-0 h-2/3 bg-[linear-gradient(rgba(255,77,49,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,77,49,0.12)_1px,transparent_1px)] [mask-image:linear-gradient(black,transparent)] bg-[size:2.5rem_2.5rem]"
+              className="absolute inset-x-0 top-0 h-2/3 bg-[linear-gradient(rgba(120,90,60,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(120,90,60,0.1)_1px,transparent_1px)] [mask-image:linear-gradient(black,transparent)] bg-[size:2.5rem_2.5rem]"
             />
             <div aria-hidden className="relative mx-auto aspect-square w-full max-w-[19rem]">
               <span className="absolute -inset-[18%] rounded-full bg-white/50" />
-              <span className="absolute inset-[14%] rounded-full border border-[#ff4d31]/20 bg-white/40" />
-              <span className="absolute top-1/2 left-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#ff4d31] shadow-[0_12px_40px_-6px_rgba(255,77,49,0.8)]">
-                <Logo className="h-9 w-9 brightness-0 invert" />
+              <span className="absolute inset-[14%] rounded-full border border-neutral-900/10 bg-white/40" />
+              <span className="absolute top-1/2 left-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-neutral-950">
+                <Logo className="h-9 w-9" />
               </span>
               {ring.map(([name, icon], i) => {
                 const a = (i / ring.length) * 2 * Math.PI - Math.PI / 2;
@@ -366,9 +367,9 @@ function VoiceCard() {
             {...arrive(2)}
             className="flex items-center gap-2.5 rounded-2xl bg-white px-4 py-3 font-medium text-neutral-950"
           >
-            <span className="grid h-6 w-6 place-items-center rounded-md bg-[#ff4d31] text-white">
+            <DrawTile className="grid h-6 w-6 place-items-center rounded-md tile-cream">
               <Calendar className="h-3.5 w-3.5" />
-            </span>
+            </DrawTile>
             Visit booked, saved to the lead
           </motion.p>
         </div>

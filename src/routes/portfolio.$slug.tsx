@@ -34,6 +34,7 @@ import {
   projectImage,
   type Project,
 } from "@/components/portfolio/projects";
+import { DrawTile } from "@/components/site/DrawTile";
 
 const SITE = "https://vertextechhouse.com";
 
@@ -321,7 +322,7 @@ function ProjectPage({ project: p }: { project: Project }) {
       <section
         className={cn(
           lightBand,
-          "bg-[linear-gradient(#fff,#f3eeec_620px)] pt-7 md:pt-14 dark:bg-none",
+          "bg-[linear-gradient(var(--color-cream-50),var(--color-cream-100)_620px)] pt-7 md:pt-14 dark:bg-none",
         )}
       >
         <div className="mx-auto grid max-w-7xl items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
@@ -393,9 +394,9 @@ function ProjectPage({ project: p }: { project: Project }) {
                     const Icon = integrationIcon[x] ?? Plug;
                     return (
                       <li key={x} className="flex items-center gap-3 py-1.5 font-medium">
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#ff4d31] bg-[linear-gradient(rgba(255,255,255,0.3),transparent)] text-white">
+                        <DrawTile className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] tile-cream">
                           <Icon aria-hidden className="h-[18px] w-[18px]" />
-                        </span>
+                        </DrawTile>
                         {x}
                       </li>
                     );

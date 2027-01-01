@@ -9,14 +9,14 @@ import { animate, useReducedMotion } from "framer-motion";
 
 /** orange pill button with a soft orange shadow */
 export const orangeBtn =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-[#ff4d31] px-6 py-3 text-[15px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(255,77,49,0.75)] transition-colors hover:bg-[#e8462c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4d31]";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-[#ff4d31] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#e8462c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4d31]";
 
 const band =
   "relative z-10 -mt-10 rounded-t-[2.5rem] px-4 sm:px-6 md:-mt-12 md:rounded-t-[3rem] md:px-8";
 
 export const darkBand = `dark ${band} bg-black pt-20 pb-28 text-white md:pt-28 md:pb-36`;
 
-export const lightBand = `${band} bg-white pt-20 pb-28 text-neutral-950 md:pt-28 md:pb-36 dark:bg-neutral-900 dark:text-white`;
+export const lightBand = `${band} bg-cream-50 pt-20 pb-28 text-neutral-950 md:pt-28 md:pb-36 dark:bg-neutral-900 dark:text-white`;
 
 export const h2 =
   "text-center text-4xl leading-[1.05] font-medium tracking-[-0.045em] text-balance sm:text-5xl md:text-[4rem]";
@@ -28,8 +28,7 @@ export const lede =
 export const h3 = "text-2xl leading-tight font-medium tracking-[-0.03em]";
 
 /** small orange-tinted icon tile */
-export const iconTile =
-  "grid shrink-0 place-items-center rounded-xl bg-[#ff4d31]/10 text-[#ff4d31] dark:bg-[#ff4d31]/15";
+export const iconTile = "grid shrink-0 place-items-center rounded-xl tile-cream";
 
 /** Reveals `text` word by word while `run` is true. Shows it whole when motion is reduced. */
 export function useStream(text: string, run: boolean, msPerWord = 45) {

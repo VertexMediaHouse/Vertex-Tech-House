@@ -67,9 +67,88 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Warm palette: every neutral-* utility resolves to Tailwind's stone scale, plus cream surfaces. */
+@theme {
+  --color-neutral-50: oklch(98.5% 0.001 106.423);
+  --color-neutral-100: oklch(97% 0.001 106.424);
+  --color-neutral-200: oklch(92.3% 0.003 48.717);
+  --color-neutral-300: oklch(86.9% 0.005 56.366);
+  --color-neutral-400: oklch(70.9% 0.01 56.259);
+  --color-neutral-500: oklch(55.3% 0.013 58.071);
+  --color-neutral-600: oklch(44.4% 0.011 73.639);
+  --color-neutral-700: oklch(37.4% 0.01 67.558);
+  --color-neutral-800: oklch(26.8% 0.007 34.298);
+  --color-neutral-900: oklch(21.6% 0.006 56.043);
+  --color-neutral-950: oklch(14.7% 0.004 49.25);
+  --color-cream-50: oklch(98.2% 0.007 80);
+  --color-cream-100: oklch(95.9% 0.013 78);
+  --color-cream-200: oklch(91% 0.02 76);
+}
+
+/* quiet icon tile: cream square, clay icon. Replaces the glossy orange-with-white-icon tiles. */
+@utility tile-cream {
+  background-color: #f5efe6;
+  color: #a9432b;
+  box-shadow: inset 0 0 0 1px #e7ddcf;
+  @variant dark {
+    background-color: rgb(255 255 255 / 0.07);
+    color: #f2a48f;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+}
+
+/* DrawTile icons: hidden until in view, then pop in while the strokes draw (pathLength=1 is set
+   in JS, so a dash of 1 covers any stroke). Hover tilts the icon with a slight overshoot. */
+[data-draw="out"] svg {
+  opacity: 0;
+}
+[data-draw] svg {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-draw="in"] svg {
+  animation: draw-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+[data-draw="in"] svg > * {
+  animation: draw-stroke 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
+}
+[data-draw="in"] svg > :nth-child(2) {
+  animation-delay: 0.22s;
+}
+[data-draw="in"] svg > :nth-child(n + 3) {
+  animation-delay: 0.34s;
+}
+.group:hover [data-draw] svg,
+[data-draw]:hover svg {
+  transform: rotate(-8deg) scale(1.1);
+}
+@keyframes draw-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+@keyframes draw-stroke {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-draw] svg,
+  [data-draw] svg > * {
+    animation: none !important;
+    opacity: 1;
+    transition: none;
+  }
+}
+
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --background: oklch(98.2% 0.007 80);
   --foreground: oklch(0.18 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.18 0 0);
@@ -289,11 +368,8 @@
   white-space: nowrap;
 }
 .fx .pri {
-  background: linear-gradient(#ff7a5e, #ff4d31 55%);
+  background: #ff4d31;
   color: #000;
-  box-shadow:
-    inset 0 1px 0 #ffc6b8,
-    0 14px 34px -12px #ff4d31;
 }
 .fx .tile {
   width: 32px;
@@ -302,11 +378,9 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: linear-gradient(#ff8066, #f03e21);
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 #ffffff80,
-    0 6px 12px -6px #ff4d31;
+  background: #f5efe6;
+  color: #a9432b;
+  box-shadow: inset 0 0 0 1px #e7ddcf;
 }
 .fx .ph {
   border-radius: 44px;
@@ -360,9 +434,8 @@
     color 0.25s;
 }
 .fx .itb[aria-pressed="true"] {
-  background: linear-gradient(#ff7a5e, #ff4d31 55%);
+  background: #ff4d31;
   font-weight: 600;
-  box-shadow: inset 0 1px 0 #ffc6b8;
 }
 .fx .bento {
   display: grid;
@@ -396,6 +469,18 @@
 }
 .fx .tx {
   padding: 10px 26px 28px;
+}
+/* step label above each card title, e.g. "01 Enquiry" */
+.fx .stp {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a9432b;
+  font-variant-numeric: tabular-nums;
+}
+.fx .dk .stp {
+  color: #f2a48f;
 }
 .fx .tx p {
   margin-top: 8px;
@@ -468,14 +553,8 @@
     scale: 0.9;
   }
   9%,
-  93% {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-  98%,
   100% {
-    opacity: 0;
+    opacity: 1;
     translate: 0 0;
     scale: 1;
   }
@@ -488,14 +567,8 @@
     scale: 0.9;
   }
   20%,
-  93% {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-  98%,
   100% {
-    opacity: 0;
+    opacity: 1;
     translate: 0 0;
     scale: 1;
   }
@@ -508,14 +581,8 @@
     scale: 0.9;
   }
   32%,
-  93% {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-  98%,
   100% {
-    opacity: 0;
+    opacity: 1;
     translate: 0 0;
     scale: 1;
   }
@@ -528,14 +595,8 @@
     scale: 0.9;
   }
   44%,
-  93% {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-  98%,
   100% {
-    opacity: 0;
+    opacity: 1;
     translate: 0 0;
     scale: 1;
   }
@@ -548,32 +609,26 @@
     scale: 0.9;
   }
   56%,
-  93% {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-  98%,
   100% {
-    opacity: 0;
+    opacity: 1;
     translate: 0 0;
     scale: 1;
   }
 }
 .fx .v1 {
-  animation: fx-v1 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+  animation: fx-v1 8s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 .fx .v2 {
-  animation: fx-v2 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+  animation: fx-v2 8s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 .fx .v3 {
-  animation: fx-v3 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+  animation: fx-v3 8s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 .fx .v4 {
-  animation: fx-v4 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+  animation: fx-v4 8s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 .fx .v5 {
-  animation: fx-v5 8s cubic-bezier(0.2, 0.9, 0.25, 1) infinite;
+  animation: fx-v5 8s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 @keyframes fx-gx {
   0%,
@@ -581,17 +636,13 @@
     scale: 0 1;
   }
   40%,
-  93% {
-    scale: 1 1;
-  }
-  99%,
   100% {
-    scale: 0 1;
+    scale: 1 1;
   }
 }
 .fx .gx {
   transform-origin: left;
-  animation: fx-gx 8s cubic-bezier(0.3, 0.8, 0.3, 1) infinite;
+  animation: fx-gx 8s cubic-bezier(0.3, 0.8, 0.3, 1) both;
 }
 .fx .g2 {
   animation-delay: 0.35s;
@@ -605,12 +656,8 @@
     opacity: 0;
   }
   52%,
-  94% {
-    opacity: 1;
-  }
-  98%,
   100% {
-    opacity: 0;
+    opacity: 1;
   }
 }
 .fx .swb {
@@ -619,7 +666,7 @@
   display: grid;
   place-items: center;
   opacity: 0;
-  animation: fx-swb 8s linear infinite;
+  animation: fx-swb 8s linear both;
 }
 @keyframes fx-ty {
   0%,
@@ -633,7 +680,7 @@
 }
 .fx .ty {
   display: inline-block;
-  animation: fx-ty 8s steps(30) infinite;
+  animation: fx-ty 8s steps(30) both;
 }
 @keyframes fx-pr {
   0%,
@@ -649,7 +696,7 @@
   }
 }
 .fx .pr {
-  animation: fx-pr 8s ease infinite;
+  animation: fx-pr 8s ease both;
 }
 @keyframes fx-tap {
   0%,
@@ -680,7 +727,7 @@
   border-radius: 50%;
   background: #fff;
   opacity: 0;
-  animation: fx-tap 8s ease infinite;
+  animation: fx-tap 8s ease both;
 }
 @keyframes fx-sh {
   0%,
@@ -701,7 +748,7 @@
   inset: 0 auto 0 0;
   width: 34%;
   background: linear-gradient(100deg, #fff0, #ffffff80, #fff0);
-  animation: fx-sh 4s ease-in-out infinite;
+  animation: fx-sh 4s ease-in-out both;
   translate: -140% 0;
 }
 @keyframes fx-ft {
@@ -710,7 +757,7 @@
   }
 }
 .fx .ft {
-  animation: fx-ft 3.4s ease-in-out infinite alternate;
+  animation: fx-ft 3.4s ease-in-out 2 alternate both;
 }
 @keyframes fx-arc {
   0%,
@@ -718,16 +765,12 @@
     stroke-dasharray: 0 264;
   }
   34%,
-  93% {
-    stroke-dasharray: var(--d);
-  }
-  99%,
   100% {
-    stroke-dasharray: 0 264;
+    stroke-dasharray: var(--d);
   }
 }
 .fx .arc {
-  animation: fx-arc 8s cubic-bezier(0.3, 0.8, 0.3, 1) infinite;
+  animation: fx-arc 8s cubic-bezier(0.3, 0.8, 0.3, 1) both;
 }
 @keyframes fx-scn {
   to {
@@ -735,7 +778,7 @@
   }
 }
 .fx .scn {
-  animation: fx-scn 1.7s ease-in-out infinite alternate;
+  animation: fx-scn 1.7s ease-in-out 2 alternate both;
 }
 @keyframes fx-rd {
   0%,
@@ -749,15 +792,17 @@
     translate: 86px -52px;
   }
   66%,
-  94% {
-    translate: 150px -52px;
-  }
   100% {
-    translate: 0 0;
+    translate: 150px -52px;
   }
 }
 .fx .rd {
-  animation: fx-rd 8s linear infinite;
+  animation: fx-rd 8s linear both;
+}
+/* each card's motion waits until it scrolls into view (Features adds .play), then runs once */
+.fx .c:not(.play) *,
+.fx .c:not(.play) *::after {
+  animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
   .fx .v1,

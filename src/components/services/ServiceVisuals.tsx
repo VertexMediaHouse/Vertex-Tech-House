@@ -10,7 +10,7 @@ const bandBase =
 
 /** Band colours used on the service pages, so neighbouring bands always differ. */
 export const tones = {
-  white: "bg-white text-neutral-950 dark:bg-neutral-900 dark:text-white",
+  white: "bg-cream-50 text-neutral-950 dark:bg-neutral-900 dark:text-white",
   grey: "bg-neutral-100 text-neutral-950 dark:bg-neutral-950 dark:text-white",
   black: "dark bg-black text-white",
 };

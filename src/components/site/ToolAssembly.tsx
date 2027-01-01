@@ -171,7 +171,7 @@ export function ToolAssembly() {
     <section
       ref={ref}
       id="one-system"
-      className={`z-10 -mt-10 rounded-t-[2.5rem] bg-white md:-mt-12 md:rounded-t-[3rem] dark:bg-neutral-900 ${reduce ? "relative w-full" : "relative h-[170vh] w-full md:h-[200vh]"}`}
+      className={`z-10 -mt-10 rounded-t-[2.5rem] bg-cream-50 md:-mt-12 md:rounded-t-[3rem] dark:bg-neutral-900 ${reduce ? "relative w-full" : "relative h-[170vh] w-full md:h-[200vh]"}`}
     >
       <div
         className={`flex flex-col items-center overflow-hidden px-4 pt-28 pb-8 sm:px-6 md:pt-32 ${

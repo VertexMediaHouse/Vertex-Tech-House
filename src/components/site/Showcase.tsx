@@ -203,7 +203,7 @@ export function Showcase() {
   return (
     <section
       id="demos"
-      className="relative z-10 -mt-10 w-full scroll-mt-24 rounded-t-[2.5rem] bg-neutral-100 px-4 pt-20 pb-28 sm:px-6 md:-mt-12 md:rounded-t-[3rem] md:px-8 md:pt-28 md:pb-36 dark:bg-neutral-950"
+      className="relative z-10 -mt-10 w-full scroll-mt-24 rounded-t-[2.5rem] bg-cream-100 px-4 pt-20 pb-28 sm:px-6 md:-mt-12 md:rounded-t-[3rem] md:px-8 md:pt-28 md:pb-36 dark:bg-neutral-950"
     >
       <div className="mx-auto max-w-7xl">
         <div className="text-center">

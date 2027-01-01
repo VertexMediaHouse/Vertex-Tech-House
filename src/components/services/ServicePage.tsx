@@ -476,7 +476,7 @@ function Included({ s }: { s: Service }) {
             key={d.title}
             className="rounded-[1.75rem] border border-white/10 bg-neutral-900/70 p-6"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] text-sm font-semibold tabular-nums shadow-[0_6px_18px_-6px_rgba(255,77,49,0.9)]">
+            <span className="grid h-9 w-9 place-items-center rounded-xl tile-cream text-sm font-semibold tabular-nums">
               {i + 1}
             </span>
             <h3 className="mt-5 text-xl font-medium tracking-[-0.02em]">{d.title}</h3>

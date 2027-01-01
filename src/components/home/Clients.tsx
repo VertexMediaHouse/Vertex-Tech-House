@@ -2,17 +2,18 @@ import { cn } from "@/lib/utils";
 
 /*
  * Real clients, from the portfolio and the existing logo row, as their own logos. Logos come from
- * the client projects. Dispo With Don, Luxerefy and FCD Drywall use a type-only wordmark on their own
- * sites, so those show their name as text (FCD's in Impact capitals, as on drywallfcdinc.com).
+ * the client projects. FCD Drywall uses a type-only wordmark on its own site, so it shows its name
+ * as text in Impact capitals, as on drywallfcdinc.com.
  *
  * tone: "ink" = dark logo on transparent, turned white in dark mode; "pale" = light logo on
- * transparent, turned black in light mode. `mark` = a square icon, shown with the name beside it.
+ * transparent, turned black in light mode; "paper" = logo on an opaque white background, blended
+ * away on the tile (inverted in dark mode). `mark` = a square icon, shown with the name beside it.
  */
 type Client = {
   name: string;
   src?: string;
   darkSrc?: string;
-  tone?: "ink" | "pale";
+  tone?: "ink" | "pale" | "paper";
   mark?: boolean;
   /** classes for a type-only wordmark, when the client's own lettering differs from ours */
   type?: string;
@@ -26,11 +27,10 @@ const clients: Client[] = [
     darkSrc: "/assets/clients/parkan-white.png",
   },
   { name: "Rentre", src: "/assets/clients/rentre.png", mark: true },
-  { name: "Dispo With Don" },
   { name: "AccRuvia", src: "/assets/clients/accruvia.png", tone: "ink" },
   { name: "GBV Legacy Group", src: "/assets/clients/gbv.png", tone: "pale" },
-  { name: "Luxerefy" },
-  { name: "Quick Close Property Solutions", src: "/assets/clients/qcps.png", mark: true },
+  { name: "Luxerefy", src: "/assets/clients/luxerefy.png", tone: "paper" },
+  { name: "Quick Close Property Solutions", src: "/assets/clients/qcps.png" },
   { name: "VRG Bio Pharma", src: "/assets/imgs/vrg.png", tone: "ink" },
   { name: "Effinanceforacc", src: "/assets/clients/effinanceforacc.png", mark: true },
   { name: "HireBound", src: "/assets/imgs/hirebound.png", tone: "ink" },
@@ -71,7 +71,9 @@ function ClientLogo({ c, hidden }: { c: Client; hidden: boolean }) {
       ? "dark:brightness-0 dark:invert"
       : c.tone === "pale"
         ? "brightness-0 dark:filter-none"
-        : "";
+        : c.tone === "paper"
+          ? "mix-blend-multiply dark:mix-blend-screen dark:invert dark:hue-rotate-180"
+          : "";
   return (
     <>
       <img

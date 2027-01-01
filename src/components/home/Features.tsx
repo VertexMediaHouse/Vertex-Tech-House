@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 import { ClientMarquee } from "./Clients";
 import { lightBand } from "./ui";
+import { DrawTile } from "@/components/site/DrawTile";
 
 /*
  * Light band under the hero: who we've built for, then "Features that fit how you earn" with a
@@ -93,9 +94,15 @@ function Av({ n, size }: { n: keyof typeof faces; size?: number }) {
   );
 }
 
-function Tx({ title, children }: { title: string; children: React.ReactNode }) {
+/** Where the card sits in the tab's story, e.g. "01 Enquiry". */
+function Step({ n }: { n: string }) {
+  return <span className="stp">{n}</span>;
+}
+
+function Tx({ step, title, children }: { step: string; title: string; children: React.ReactNode }) {
   return (
     <div className="tx">
+      <Step n={step} />
       <h3>{title}</h3>
       {children}
     </div>
@@ -109,11 +116,13 @@ const KINDS = {
     label: "Service business",
     icon: "ppl",
     who: "Agencies, consultants, clinics, contractors and anyone who sells skill or time.",
+    story: "Follow one client, Nova Pharma, from first enquiry to profit.",
   },
   product: {
     label: "Product business",
     icon: "box",
     who: "Manufacturers, distributors, shops and anyone who makes, stocks or sells goods.",
+    story: "Follow one order, 120 steel cabinets for Global Mart, from order to margin.",
   },
 } as const;
 type Kind = keyof typeof KINDS;
@@ -129,12 +138,45 @@ const BOTH: [keyof typeof paths | "ai", string][] = [
 
 export function Features() {
   const [kind, setKind] = useState<Kind>("service");
+  const ref = useRef<HTMLElement>(null);
+  // Each card plays its motion once when it scrolls into view (.play unpauses it in styles.css),
+  // then replays on hover once the last run has finished.
+  useEffect(() => {
+    const cards = ref.current?.querySelectorAll<HTMLElement>(".c");
+    if (!cards) return;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("play");
+          io.unobserve(e.target);
+        }),
+      { threshold: 0.4 },
+    );
+    const replay = (e: Event) => {
+      const anims = (e.currentTarget as HTMLElement).getAnimations({ subtree: true });
+      if (anims.some((a) => a.playState === "running")) return;
+      anims.forEach((a) => {
+        a.currentTime = 0;
+        a.play();
+      });
+    };
+    cards.forEach((c) => {
+      io.observe(c);
+      c.addEventListener("pointerenter", replay);
+    });
+    return () => {
+      io.disconnect();
+      cards.forEach((c) => c.removeEventListener("pointerenter", replay));
+    };
+  }, [kind]);
   return (
     <section
+      ref={ref}
       id="system"
       className={cn(
         lightBand,
-        "fx scroll-mt-24 bg-[linear-gradient(#fff_280px,#f3eeec_540px)] pt-10 md:pt-12 dark:bg-none dark:bg-neutral-900",
+        "fx scroll-mt-24 bg-[linear-gradient(var(--color-cream-50)_280px,var(--color-cream-100)_540px)] pt-10 md:pt-12 dark:bg-none dark:bg-neutral-900",
       )}
     >
       <ClientMarquee caption="Businesses we've built for. The dashboard above shows sample data; try its menu." />
@@ -156,7 +198,7 @@ export function Features() {
               maxWidth: "100%",
               marginTop: 30,
               background: "#fff",
-              boxShadow: "0 0 0 1px #e6dfdc, 0 20px 40px -28px #5c2012",
+              boxShadow: "0 0 0 1px #e7ddcf, 0 20px 40px -28px #5c2012",
             }}
           >
             {(Object.keys(KINDS) as Kind[]).map((k) => (
@@ -178,8 +220,11 @@ export function Features() {
               </button>
             ))}
           </div>
-          <p className="mx-auto mt-4 mb-10 text-base text-[#5d5553] dark:text-neutral-400">
+          <p className="mx-auto mt-4 text-base text-[#5d5553] dark:text-neutral-400">
             {KINDS[kind].who}
+          </p>
+          <p className="mx-auto mt-1 mb-10 text-base font-medium text-[#0c0a0a] dark:text-white">
+            {KINDS[kind].story}
           </p>
         </div>
 
@@ -198,18 +243,18 @@ export function Features() {
                   borderRadius: 99,
                   background: "#fff",
                   color: "#0c0a0a",
-                  boxShadow: "0 0 0 1px #e6dfdc",
+                  boxShadow: "0 0 0 1px #e7ddcf",
                   fontWeight: 500,
                   fontSize: 16,
                 }}
               >
-                <span className="tile" style={{ borderRadius: "50%" }}>
+                <DrawTile className="tile" style={{ borderRadius: "50%" }}>
                   {icon === "ai" ? (
                     <Spark size={16} />
                   ) : (
                     <I n={icon} style={{ width: 16, height: 16 }} />
                   )}
-                </span>
+                </DrawTile>
                 {label}
               </span>
             ))}
@@ -227,7 +272,7 @@ function Track({
   w,
   color,
   g = "",
-  bg = "#f0eae8",
+  bg = "#f1ebe2",
 }: {
   w: string;
   color: string;
@@ -263,6 +308,7 @@ function Chip({
 
 /** Wide s8 card: a board that fades out, with an AI prompt bar over it. */
 function BoardCard({
+  step,
   icon,
   board,
   prompt,
@@ -271,6 +317,7 @@ function BoardCard({
   text,
   children,
 }: {
+  step: string;
   icon: keyof typeof paths;
   board: string;
   prompt: string;
@@ -281,7 +328,7 @@ function BoardCard({
 }) {
   const fade = "linear-gradient(#000 56%, #0000 88%)";
   return (
-    <div className="c s8" style={{ background: "linear-gradient(#dfe6f2, #fff 72%)" }}>
+    <div className="c s8" style={{ background: "linear-gradient(#ebe4d8, #fff 72%)" }}>
       <div className="art" style={{ height: 300 }} aria-hidden>
         <div
           className="fl"
@@ -298,9 +345,9 @@ function BoardCard({
         >
           <div className="row sb">
             <div className="row">
-              <span className="tile">
+              <DrawTile className="tile">
                 <I n={icon} />
-              </span>
+              </DrawTile>
               <b style={{ fontSize: 18, letterSpacing: "-.02em" }}>{board}</b>
             </div>
             <span className="avs hd">
@@ -321,7 +368,7 @@ function BoardCard({
             padding: 7,
             borderRadius: 99,
             background: "#0c0a0a14",
-            boxShadow: "0 26px 40px -22px #26334d",
+            boxShadow: "0 26px 40px -22px #3a2a1d",
           })}
         >
           <div
@@ -348,7 +395,7 @@ function BoardCard({
           </div>
         </div>
       </div>
-      <Tx title={title}>
+      <Tx step={step} title={title}>
         <p style={{ maxWidth: 560 }}>{text}</p>
       </Tx>
     </div>
@@ -357,10 +404,12 @@ function BoardCard({
 
 /** Dark s4 card with a floating phone. */
 function PhoneCard({
+  step,
   title,
   text,
   children,
 }: {
+  step: string;
   title: string;
   text: string;
   children: React.ReactNode;
@@ -368,9 +417,9 @@ function PhoneCard({
   const fade = "linear-gradient(#000 86%, #0000)";
   return (
     <div
-      className="c s4"
+      className="c s4 dk"
       style={{
-        background: "radial-gradient(90% 60% at 50% 30%, #c2341b, #3d1008 55%, #0c0a0a 82%)",
+        background: "radial-gradient(90% 60% at 50% 30%, #3b2d23, #17120e 60%, #0c0a0a 85%)",
         color: "#fff",
         borderColor: "#0c0a0a",
       }}
@@ -395,19 +444,21 @@ function PhoneCard({
           </div>
         </div>
       </div>
-      <Tx title={title}>
+      <Tx step={step} title={title}>
         <p style={{ color: "#d9d2d0" }}>{text}</p>
       </Tx>
     </div>
   );
 }
 
-/** Orange s5 card with a tilted black panel. */
-function OrangeCard({
+/** Cream s5 card with a tilted black panel. */
+function CreamCard({
+  step,
   title,
   text,
   children,
 }: {
+  step: string;
   title: string;
   text: string;
   children: React.ReactNode;
@@ -416,16 +467,15 @@ function OrangeCard({
     <div
       className="c s5"
       style={{
-        background: "linear-gradient(120deg, #ff6a4f, #ff4d31 50%, #e23c1f)",
-        color: "#000",
-        borderColor: "#ff4d31",
+        background: "linear-gradient(120deg, #f6efe4, #ede2d2)",
+        color: "#0c0a0a",
         minHeight: 296,
       }}
     >
       <svg
         viewBox="0 0 24 24"
         aria-hidden
-        style={abs({ left: -40, top: -60, height: 430, opacity: 0.1, color: "#000" })}
+        style={abs({ left: -40, top: -60, height: 430, opacity: 0.12, color: "#ff4d31" })}
       >
         <path
           d="M4 3h8l8 9-8 9H4l7-9z"
@@ -436,8 +486,9 @@ function OrangeCard({
         />
       </svg>
       <div style={{ padding: "24px 26px 170px", position: "relative", maxWidth: 400 }}>
+        <Step n={step} />
         <h3>{title}</h3>
-        <p style={{ marginTop: 8, fontSize: 16 }}>{text}</p>
+        <p style={{ marginTop: 8, fontSize: 16, color: "#5d5553" }}>{text}</p>
       </div>
       <div
         className="ft"
@@ -451,7 +502,7 @@ function OrangeCard({
           color: "#fff",
           borderRadius: 24,
           padding: "20px 34px 22px 22px",
-          boxShadow: "0 30px 50px -24px #5c1205",
+          boxShadow: "0 30px 50px -24px #2a1d12",
         })}
       >
         {children}
@@ -462,11 +513,13 @@ function OrangeCard({
 
 /** s7 card: copy on the left, a report panel on the right. */
 function SplitCard({
+  step,
   title,
   text,
   panel,
   children,
 }: {
+  step: string;
   title: string;
   text: string;
   panel: string;
@@ -475,13 +528,14 @@ function SplitCard({
   return (
     <div
       className="c s7"
-      style={{ background: "linear-gradient(120deg, #fff 30%, #ffd9ce)", minHeight: 296 }}
+      style={{ background: "linear-gradient(120deg, #fff 30%, #f1e4d1)", minHeight: 296 }}
     >
       <div
         className="sp"
         style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 20, flex: 1 }}
       >
         <div style={{ padding: "24px 0 20px 26px" }}>
+          <Step n={step} />
           <h3>{title}</h3>
           <p style={{ marginTop: 8, color: "#5d5553", fontSize: 16 }}>{text}</p>
         </div>
@@ -510,7 +564,7 @@ const tint = (from: string, stop = "66%") => ({
 /* ---------- service business ---------- */
 
 const SLOTS: (null | [label: string, v: string, bg: string])[] = [
-  ["Demo", "v1", "#ff4d31"],
+  ["Kickoff", "v1", "#ff4d31"],
   null,
   null,
   ["Call", "v4", "#0c0a0a"],
@@ -557,7 +611,7 @@ const okPill: React.CSSProperties = {
 function ServiceBento() {
   return (
     <div className="bento">
-      <div className="c s4" style={tint("#ffd3c7")}>
+      <div className="c s4" style={tint("#f1e4d1")}>
         <div className="art" aria-hidden>
           <div
             className="v3"
@@ -567,7 +621,7 @@ function ServiceBento() {
               width: 250,
               marginLeft: -125,
               height: 96,
-              background: "linear-gradient(#ff4d3140, #ff4d3100)",
+              background: "linear-gradient(#ff4d3126, #ff4d3100)",
               clipPath: "polygon(24% 0, 76% 0, 100% 100%, 0 100%)",
             })}
           />
@@ -578,7 +632,7 @@ function ServiceBento() {
             <span className="tile">
               <I n="mail" />
             </span>
-            <span style={{ flex: 1 }}>New enquiry, website</span>
+            <span style={{ flex: 1 }}>New enquiry, Nova Pharma</span>
           </Chip>
           <div
             className="btn pri sh v2"
@@ -614,12 +668,12 @@ function ServiceBento() {
             Call booked, 11:00
           </Chip>
         </div>
-        <Tx title="Every enquiry finds its owner">
+        <Tx step="01 Enquiry" title="Every enquiry finds its owner">
           <p>Scored, matched to a skill and booked for a call, before a competitor replies.</p>
         </Tx>
       </div>
 
-      <div className="c s4" style={tint("#e9e2df")}>
+      <div className="c s4" style={tint("#f3ede4")}>
         <div className="art" aria-hidden>
           <div
             className="fl v1"
@@ -633,7 +687,7 @@ function ServiceBento() {
               height: 246,
             })}
           >
-            <b style={{ fontSize: 16 }}>Proposal, Acme Industries</b>
+            <b style={{ fontSize: 16 }}>Proposal, Nova Pharma</b>
             {["100%", "88%", "62%"].map((w) => (
               <div
                 key={w}
@@ -641,7 +695,7 @@ function ServiceBento() {
                   height: 8,
                   width: w,
                   borderRadius: 9,
-                  background: "#ece6e4",
+                  background: "#ebe4d9",
                   marginTop: 9,
                 }}
               />
@@ -649,7 +703,7 @@ function ServiceBento() {
             <div className="row sb" style={{ marginTop: 18 }}>
               <span style={{ color: "#5d5553" }}>Total</span>
               <b className="num" style={{ fontSize: 20 }}>
-                $12,400
+                ₹4,80,000
               </b>
             </div>
             <svg
@@ -668,7 +722,7 @@ function ServiceBento() {
                 d="M6 44C22 6 34 4 30 30S20 56 38 34s18-22 20-4 10 14 20-4 16-14 16 2 12 12 24-6 18-8 20 2 20 8 44-8"
               />
             </svg>
-            <div style={{ borderTop: "1px solid #ded6d3" }} />
+            <div style={{ borderTop: "1px solid #ddd3c5" }} />
           </div>
           <Chip
             v="v3"
@@ -694,12 +748,12 @@ function ServiceBento() {
             Signed
           </div>
         </div>
-        <Tx title="Proposals you can watch land">
+        <Tx step="02 Proposal" title="Proposals you can watch land">
           <p>Send, see when it is opened, and get it signed on the same page.</p>
         </Tx>
       </div>
 
-      <div className="c s4" style={tint("#dfe6f2")}>
+      <div className="c s4" style={tint("#ebe4d8")}>
         <div className="art" aria-hidden>
           <div
             className="fl"
@@ -717,7 +771,7 @@ function ServiceBento() {
                 </span>
               ))}
               {SLOTS.map((s, i) => (
-                <div key={i} style={{ height: 42, borderRadius: 11, background: "#f3eeec" }}>
+                <div key={i} style={{ height: 42, borderRadius: 11, background: "#f4efe7" }}>
                   {s && (
                     <div
                       className={s[1]}
@@ -740,16 +794,23 @@ function ServiceBento() {
               ))}
             </div>
           </div>
+          <Chip
+            v="v5"
+            style={{ right: "5%", top: 228, padding: "9px 14px", transform: "rotate(4deg)" }}
+          >
+            Nova Pharma booked Monday
+          </Chip>
         </div>
-        <Tx title="A calendar that fills itself">
+        <Tx step="03 Kickoff" title="A calendar that fills itself">
           <p>Clients book the free slot, and the right team member gets it.</p>
         </Tx>
       </div>
 
       <BoardCard
+        step="04 Delivery"
         icon="cal"
         board="Website for Nova Pharma"
-        prompt="Write the client's weekly update"
+        prompt="Write Nova Pharma's weekly update"
         cta="Send it"
         title="Projects that never go quiet"
         text="Every phase, owner and deadline in one timeline, and the client update written before they ask."
@@ -757,7 +818,7 @@ function ServiceBento() {
         <div
           style={{
             marginTop: 16,
-            background: "#f6f3f2",
+            background: "#f7f3ed",
             borderRadius: 18,
             padding: "14px 16px",
             display: "grid",
@@ -780,7 +841,7 @@ function ServiceBento() {
                 style={{
                   position: "relative",
                   height: 26,
-                  background: "linear-gradient(90deg, #e4dcd9 1px, #0000 1px) 0 0/16.66% 100%",
+                  background: "linear-gradient(90deg, #e6ddd0 1px, #0000 1px) 0 0/16.66% 100%",
                 }}
               >
                 <div
@@ -794,10 +855,11 @@ function ServiceBento() {
       </BoardCard>
 
       <PhoneCard
+        step="05 Sign-off"
         title="A portal your clients will use"
         text="They see progress, files and invoices, and approve in one tap."
       >
-        <div style={{ fontSize: 13, color: "#e2c9c2" }}>Your project</div>
+        <div style={{ fontSize: 13, color: "#e2c9c2" }}>Nova Pharma website</div>
         <div
           className="num"
           style={{ fontSize: 32, fontWeight: 600, letterSpacing: "-.045em", lineHeight: 1.15 }}
@@ -831,13 +893,14 @@ function ServiceBento() {
         </div>
       </PhoneCard>
 
-      <OrangeCard
+      <CreamCard
+        step="06 Billing"
         title="Retainers that bill themselves"
         text="The invoice goes out on the first, and reminders follow until it is paid."
       >
         <div className="row sb">
-          <b style={{ fontSize: 16 }}>Monthly retainer</b>
-          <b className="num">$1,500</b>
+          <b style={{ fontSize: 16 }}>Nova Pharma retainer</b>
+          <b className="num">₹75,000</b>
         </div>
         <div className="row" style={{ marginTop: 14, gap: 8 }}>
           {["Oct", "Nov", "Dec"].map((m, i) => (
@@ -849,12 +912,13 @@ function ServiceBento() {
             </span>
           ))}
         </div>
-      </OrangeCard>
+      </CreamCard>
 
       <SplitCard
+        step="07 Profit"
         title="Know which client makes you money"
         text="Time, cost and fee sit on the same job, so you see the clients who quietly lose you money."
-        panel="Hours this month"
+        panel="Nova Pharma, hours so far"
       >
         <div className="row" style={{ gap: 24, marginTop: 16 }}>
           <div className="dnt" style={{ position: "relative", width: 172, flex: "none" }}>
@@ -939,9 +1003,9 @@ const BRANCHES: [name: string, units: string, w: string, color: string, g: strin
 ];
 
 const QUOTES: [name: string, quote: string, v: string, best?: boolean][] = [
-  ["Prime Steel", "$3,010, 6 days", "v1"],
-  ["Shree Metals", "$2,890, 3 days", "v2", true],
-  ["Orbit Steel", "$2,960, 9 days", "v3"],
+  ["Prime Steel", "₹1,24,000, 6 days", "v1"],
+  ["Shree Metals", "₹1,18,500, 3 days", "v2", true],
+  ["Orbit Steel", "₹1,21,200, 9 days", "v3"],
 ];
 
 const FLOOR: [stage: string, color: string, work: [string, string, string, string][]][] = [
@@ -977,17 +1041,19 @@ const BARS = [
   3, 4, 2, 2, 2, 3, 6, 6, 4, 6, 6, 4, 4,
 ];
 
+/** Order 2291 split into its costs and what is left; bar width is twice the share. */
 const MARGINS: [name: string, pct: string, w: string, color: string, g: string][] = [
-  ["Control panel", "41%", "96%", "#ff4d31", ""],
-  ["Steel cabinet", "34%", "80%", "#0c0a0a", "g2"],
-  ["Bracket set", "22%", "52%", "#ff8f77", "g3"],
-  ["Door frame", "9%", "21%", "#ffc9b8", "g3"],
+  ["Material", "46%", "92%", "#0c0a0a", ""],
+  ["Labour", "14%", "28%", "#6b6361", "g2"],
+  ["Freight", "4%", "8%", "#a39a97", "g2"],
+  ["Discount", "2%", "4%", "#cfc7c4", "g3"],
+  ["Margin", "34%", "68%", "#ff4d31", "g3"],
 ];
 
 function ProductBento() {
   return (
     <div className="bento">
-      <div className="c s4" style={tint("#ffd3c7")}>
+      <div className="c s4" style={tint("#f1e4d1")}>
         <div className="art" aria-hidden>
           {CHANNELS.map(([icon, label, v, pos]) => (
             <Chip key={label} v={v} style={{ ...pos, padding: "9px 15px 9px 9px" }}>
@@ -1012,7 +1078,7 @@ function ProductBento() {
           >
             <div className="fl" style={{ padding: "14px 16px" }}>
               <div className="row sb">
-                <b style={{ fontSize: 16 }}>Order 2291</b>
+                <b style={{ fontSize: 16 }}>Order 2291, Global Mart</b>
                 <span
                   style={{
                     background: "#d8f3e2",
@@ -1027,20 +1093,20 @@ function ProductBento() {
                 </span>
               </div>
               <div className="row sb" style={{ marginTop: 9, color: "#5d5553" }}>
-                <span>14 items</span>
+                <span>120 steel cabinets</span>
                 <b className="num" style={{ color: "#0c0a0a", fontSize: 18 }}>
-                  $1,240
+                  ₹11,40,000
                 </b>
               </div>
             </div>
           </div>
         </div>
-        <Tx title="Every order in one queue">
+        <Tx step="01 Order" title="Every order in one queue">
           <p>Counter, website, distributor and WhatsApp orders land together and check stock.</p>
         </Tx>
       </div>
 
-      <div className="c s4" style={tint("#dfe6f2")}>
+      <div className="c s4" style={tint("#ebe4d8")}>
         <div className="art" aria-hidden>
           <div
             className="fl"
@@ -1054,6 +1120,7 @@ function ProductBento() {
               borderRadius: 22,
             })}
           >
+            <b style={{ fontSize: 15 }}>Steel cabinets in stock</b>
             {BRANCHES.map(([name, units, w, color, g]) => (
               <div key={name} style={{ padding: "9px 0" }}>
                 <div className="row sb">
@@ -1083,15 +1150,15 @@ function ProductBento() {
             })}
           >
             <Spark size={16} style={{ color: "#ff7a5e" }} />
-            Move 100 from Ahmedabad
+            Move 100 to Vadodara
           </div>
         </div>
-        <Tx title="One stock count, every location">
+        <Tx step="02 Stock" title="One stock count, every location">
           <p>See what is where, and move it before a branch runs out.</p>
         </Tx>
       </div>
 
-      <div className="c s4" style={tint("#e9e2df")}>
+      <div className="c s4" style={tint("#f3ede4")}>
         <div className="art" aria-hidden>
           <div
             className="fl"
@@ -1114,7 +1181,7 @@ function ProductBento() {
                   marginTop: 9,
                   padding: "10px 13px",
                   borderRadius: 13,
-                  background: best ? "#ffd3c7" : "#f3eeec",
+                  background: best ? "#ffd3c7" : "#f4efe7",
                 }}
               >
                 <span style={{ fontWeight: 600 }}>{name}</span>
@@ -1137,12 +1204,13 @@ function ProductBento() {
             </div>
           </div>
         </div>
-        <Tx title="Suppliers compared for you">
+        <Tx step="03 Purchase" title="Suppliers compared for you">
           <p>Rates and delivery days side by side, and the order one tap away.</p>
         </Tx>
       </div>
 
       <BoardCard
+        step="04 Production"
         icon="fac"
         board="Production floor"
         prompt="What will be late this week?"
@@ -1156,7 +1224,7 @@ function ProductBento() {
             gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
             gap: 10,
             marginTop: 16,
-            background: "#f6f3f2",
+            background: "#f7f3ed",
             borderRadius: 18,
             padding: 10,
           }}
@@ -1175,7 +1243,7 @@ function ProductBento() {
                     background: "#fff",
                     borderRadius: 14,
                     padding: 12,
-                    boxShadow: "0 0 0 1px #ece6e4",
+                    boxShadow: "0 0 0 1px #ebe4d9",
                   }}
                 >
                   <b>{name}</b>
@@ -1189,6 +1257,7 @@ function ProductBento() {
       </BoardCard>
 
       <PhoneCard
+        step="05 Dispatch"
         title="Dispatch without the calls"
         text="Live route, delivery proof, and the customer told for you."
       >
@@ -1232,7 +1301,8 @@ function ProductBento() {
         </svg>
       </PhoneCard>
 
-      <OrangeCard
+      <CreamCard
+        step="06 Delivery"
         title="Scan it in, scan it out"
         text="Batch, serial and expiry captured by phone or scanner. No typing."
       >
@@ -1251,24 +1321,24 @@ function ProductBento() {
               left: 0,
               right: 0,
               top: -2,
-              height: 4,
+              height: 3,
               background: "#ff4d31",
-              boxShadow: "0 0 18px 5px #ff4d31",
             })}
           />
         </div>
         <div className="row sb" style={{ marginTop: 12, fontSize: 15 }}>
-          <b>Batch A41</b>
+          <b>Global Mart, batch A41</b>
           <span className="v3" style={{ color: "#86e3ab", fontWeight: 600 }}>
-            120 added
+            120 received
           </span>
         </div>
-      </OrangeCard>
+      </CreamCard>
 
       <SplitCard
+        step="07 Margin"
         title="Know what each product really earns"
         text="Material, labour, freight and discount are counted, so the price list stops guessing."
-        panel="Margin by product"
+        panel="Order 2291, where the money goes"
       >
         {MARGINS.map(([name, pct, w, color, g]) => (
           <div key={name} style={{ padding: "9px 0" }}>

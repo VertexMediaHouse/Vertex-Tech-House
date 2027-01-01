@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Bell, Check, Headphones, LayoutGrid } from "lucide-react";
 import { darkBand, h2 } from "@/components/home/ui";
+import { DrawTile } from "@/components/site/DrawTile";
 
 const steps = [
   [LayoutGrid, "Shared workspace", "You see the same tasks and files our team sees."],
@@ -39,9 +40,9 @@ export function Process() {
               transition={{ delay: 0.15 + i * 0.2, duration: 0.5 }}
               className="relative"
             >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] shadow-[0_6px_18px_-6px_rgba(255,77,49,0.9)] ring-1 ring-white/25">
+              <DrawTile className="grid h-10 w-10 place-items-center rounded-xl tile-cream">
                 <Icon className="h-4 w-4" aria-hidden />
-              </span>
+              </DrawTile>
               <h3 className="mt-5 text-xl font-medium tracking-[-0.02em]">{title}</h3>
               <p className="mt-2 max-w-xs leading-relaxed text-neutral-400">{body}</p>
             </motion.li>
