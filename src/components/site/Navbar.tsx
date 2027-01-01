@@ -33,7 +33,7 @@ export function Navbar() {
       : href !== "/" && path.startsWith(href);
 
   return (
-    <header className="dark sticky top-0 z-50 h-20 w-full border-b border-white/5 bg-black/75 px-4 text-white backdrop-blur-xl sm:px-6 md:px-8">
+    <header className="dark sticky top-0 z-50 h-24 w-full border-b border-white/5 bg-black/75 px-4 text-white backdrop-blur-xl sm:px-6 md:px-8">
       <nav
         aria-label="Primary"
         className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4"
@@ -42,14 +42,14 @@ export function Navbar() {
           <LogoLockup />
         </Link>
 
-        <ul className="hidden items-center gap-0.5 rounded-full border border-white/10 bg-neutral-900/80 p-1 text-sm lg:flex">
+        <ul className="hidden items-center gap-1 rounded-full border border-white/10 bg-neutral-900/80 p-1.5 text-[15px] lg:flex">
           {navLinks.map((l) => (
             <li key={l.label}>
               <a
                 href={l.href}
                 aria-current={current(l.href) ? "page" : undefined}
                 className={cn(
-                  "relative block rounded-full px-4 py-2 font-medium text-neutral-300 transition-colors hover:text-white",
+                  "relative block rounded-full px-5 py-2.5 font-medium text-neutral-300 transition-colors hover:text-white",
                   current(l.href) && "text-neutral-950 hover:text-neutral-950",
                 )}
               >
@@ -68,7 +68,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className={cn(orangeBtn, "hidden px-5 py-2.5 text-sm lg:inline-flex")}
+          className={cn(orangeBtn, "hidden px-6 py-3 text-[15px] lg:inline-flex")}
           {...calTrigger}
         >
           Book a discovery call

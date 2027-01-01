@@ -18,13 +18,12 @@ import {
   LayoutGrid,
   MessageCircle,
   ShoppingCart,
-  Sparkles,
+  Search,
   Users,
   Wallet,
 } from "lucide-react";
 import { calTrigger } from "@/lib/contact";
 import { cn } from "@/lib/utils";
-import { Logo } from "@/components/site/Logo";
 import { orangeBtn } from "./ui";
 
 /*
@@ -81,14 +80,14 @@ export function Hero() {
   const scale = useTransform(eased, [0, 1], [0.88, 1]);
 
   return (
-    <section className="dark relative -mt-20 overflow-clip bg-black px-4 pt-32 pb-20 text-white sm:px-6 md:px-8 md:pt-40 md:pb-28">
+    <section className="dark relative -mt-24 overflow-clip bg-black px-4 pt-32 pb-20 text-white sm:px-6 md:px-8 md:pt-40 md:pb-28">
       {/* faint grid, fading out towards the edges */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_60%_45%_at_50%_25%,black,transparent)]"
+        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:58px_58px] [background-position:center_top] [mask-image:linear-gradient(90deg,transparent,black_10%,black_28%,transparent_42%,transparent_58%,black_72%,black_90%,transparent),linear-gradient(black_10%,black_60%,transparent_85%)] [mask-composite:intersect]"
       />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-[88rem]">
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-[5.25rem]">
             The AI operating system for your business
@@ -97,10 +96,10 @@ export function Hero() {
             {chips.map(([label, Icon]) => (
               <li
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1 pr-4 pl-1 text-[15px] font-medium"
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 py-1.5 pr-5 pl-1.5 text-[17px] font-medium"
               >
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] shadow-[0_4px_14px_-4px_rgba(255,77,49,0.9)] ring-1 ring-white/25">
-                  <Icon className="h-3.5 w-3.5" aria-hidden />
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] shadow-[0_4px_14px_-4px_rgba(255,77,49,0.9)] ring-1 ring-white/25">
+                  <Icon className="h-4.5 w-4.5" aria-hidden />
                 </span>
                 {label}
               </li>
@@ -127,7 +126,7 @@ export function Hero() {
             {/* orange glow and dome rising behind the dashboard */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-40 left-1/2 h-[44rem] w-[140%] -translate-x-1/2 bg-[radial-gradient(ellipse_50%_45%_at_50%_45%,rgba(255,77,49,0.45),transparent)]"
+              className="pointer-events-none absolute -top-40 left-1/2 h-[44rem] w-[140%] -translate-x-1/2 bg-[radial-gradient(ellipse_50%_45%_at_50%_45%,rgba(255,77,49,0.55),transparent)]"
             />
             <div
               aria-hidden
@@ -228,15 +227,15 @@ function Dashboard({
 
   const names = Object.keys(screens) as Screen[];
   return (
-    <div className="relative rounded-[1.4rem] bg-white/[0.06] p-1 shadow-[0_40px_120px_-30px_rgba(0,0,0,1)] ring-1 ring-white/10 lg:w-[77%]">
+    <div className="relative rounded-[1.4rem] bg-white/[0.06] p-1 shadow-[0_40px_120px_-30px_rgba(0,0,0,1)] ring-1 ring-white/10 lg:w-[80%]">
       <div className="flex flex-col overflow-hidden rounded-[1.1rem] bg-neutral-950 sm:flex-row">
         <nav
           aria-label="Sample dashboard"
           className="order-last grid shrink-0 grid-cols-5 gap-1 border-t border-white/10 p-1.5 sm:order-none sm:flex sm:w-16 sm:flex-col sm:border-t-0 sm:border-r sm:p-2 lg:w-52 lg:p-3"
         >
           <div className="mb-3 hidden items-center gap-2.5 p-1 sm:flex">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#ff4d31]">
-              <Logo className="h-4 w-4 brightness-0 invert" />
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-neutral-800 text-[11px] font-semibold">
+              KH
             </span>
             <span className="hidden min-w-0 flex-1 leading-tight lg:block">
               <span className="block truncate text-[13px] font-semibold">Kaveri Hardware</span>
@@ -281,17 +280,15 @@ function Dashboard({
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
             <div className="min-w-0">
-              <p className="truncate text-[15px] font-semibold sm:text-base">
-                {today.greeting}, Meera
-              </p>
-              <p className="text-xs text-neutral-500">{today.date}</p>
+              <p className="truncate text-[15px] font-semibold sm:text-base">Overview</p>
+              <p className="text-xs text-neutral-500">{today}</p>
             </div>
             <a
               href="#ai"
               className="flex h-9 shrink-0 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-[13px] text-neutral-400 transition-colors hover:border-white/20 hover:text-white sm:w-72"
             >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#ff4d31]" aria-hidden />
-              <span className="truncate max-sm:sr-only">Ask about your business</span>
+              <Search className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span className="truncate max-sm:sr-only">Search customers, invoices, items</span>
               <kbd className="ml-auto hidden rounded border whitespace-nowrap border-white/10 px-1.5 font-sans text-[10px] text-neutral-500 sm:block">
                 Ctrl K
               </kbd>
@@ -300,7 +297,7 @@ function Dashboard({
           {/* overflow-clip, not hidden: focus can't scroll it, so the page scroll stays in charge */}
           <div
             ref={view}
-            className="h-[min(23rem,calc(100svh_-_21rem))] overflow-clip px-3 [mask-image:linear-gradient(to_bottom,black,black_calc(100%_-_28px),transparent)] sm:h-[22rem] sm:px-5"
+            className="h-[min(26rem,calc(100svh_-_19rem))] overflow-clip px-3 [mask-image:linear-gradient(to_bottom,black,black_calc(100%_-_28px),transparent)] sm:h-[min(30rem,calc(100svh_-_15rem))] sm:px-5"
           >
             <motion.div ref={feed} style={{ y }} className="relative space-y-7 pt-4 pb-4">
               {names.map((s, i) => {
@@ -324,16 +321,13 @@ function Dashboard({
   );
 }
 
-/** Greeting and date for the visitor's own clock, set after mount so server and client agree. */
+/** Today's date on the visitor's own clock, set after mount so server and client agree. */
 function useToday() {
-  const [t, setT] = useState({ greeting: "Good morning", date: "Wednesday, 30 December" });
+  const [t, setT] = useState("Wednesday, 30 December");
   useEffect(() => {
-    const now = new Date();
-    const h = now.getHours();
-    setT({
-      greeting: h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening",
-      date: now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }),
-    });
+    setT(
+      new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }),
+    );
   }, []);
   return t;
 }
@@ -379,14 +373,16 @@ function Figures({
   );
 }
 
-const revenue = [34, 52, 41, 60, 48, 66, 58, 72, 63, 80, 74, 100];
+// monthly sales in lakhs, Jan to Dec: March year-end push, monsoon dip, Diwali peak
+const revenue = [82, 79, 104, 71, 76, 68, 64, 73, 88, 121, 109, 118];
+const peak = Math.max(...revenue);
 
 /** Sample revenue line for the last 12 months, with faint guide lines and month initials. */
 function RevenueChart() {
   const w = 300;
   const h = 90;
   const line = revenue
-    .map((v, i) => `${(i / (revenue.length - 1)) * w},${h - (v / 100) * (h - 10) - 2}`)
+    .map((v, i) => `${(i / (revenue.length - 1)) * w},${h - (v / peak) * (h - 10) - 2}`)
     .join(" ");
   return (
     <div aria-hidden className="mt-3">
@@ -429,20 +425,20 @@ function HomeScreen() {
     <div className="space-y-3">
       <Figures
         items={[
-          ["New leads", "248", "+12% on last week", "up"],
-          ["Deals won", "₹8.4L", "9 this month"],
+          ["New leads, 7 days", "37", "5 more than last week", "up"],
+          ["Quotes won, Dec", "₹23.6L", "14 of 31 quotes"],
           ["Orders to ship", "36", "8 due today"],
-          ["To collect", "₹2.1L", "3 invoices late", "late"],
+          ["To collect", "₹14.6L", "₹1.1L overdue", "late"],
         ]}
       />
       <div className="grid gap-3 md:grid-cols-[1.3fr_1fr]">
         <div className={cn(box, "p-3 sm:p-4")}>
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-[13px] font-medium">Revenue</p>
-            <p className={small}>Last 12 months</p>
+            <p className="text-[13px] font-medium">Sales</p>
+            <p className={small}>Jan to Dec</p>
           </div>
           <p className="mt-1 text-xl font-semibold tabular-nums">
-            ₹8.4L <span className="text-xs font-normal text-green-500">+14%</span>
+            ₹10.53Cr <span className="text-xs font-normal text-green-500">+11% on last year</span>
           </p>
           <RevenueChart />
         </div>
@@ -453,13 +449,10 @@ function HomeScreen() {
           <ul className="divide-y divide-white/10 text-[13px]">
             <li className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-1 text-[11px] text-[#ff4d31]">
-                  <Sparkles className="h-3 w-3" aria-hidden />
-                  Suggested
+                {ordered ? "PO-0418 sent to Shree Metals" : "PVC pipe 1 inch below reorder level"}
+                <span className={cn("block", small)}>
+                  {ordered ? "Delivery expected Thursday" : "84 pcs left, reorder 500 pcs"}
                 </span>
-                {ordered
-                  ? "Order sent to Shree Metals, arriving Thursday"
-                  : "PVC pipe runs out Friday. Reorder 500?"}
               </span>
               <button
                 type="button"
@@ -467,13 +460,13 @@ function HomeScreen() {
                 disabled={ordered}
                 onClick={() => setOrdered(true)}
               >
-                {ordered ? "Sent" : "Approve"}
+                {ordered ? "Sent" : "Create PO"}
               </button>
             </li>
             <li className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
               <span className="min-w-0 flex-1">
-                Mehta Traders owes ₹52,000
-                <span className={cn("block", small)}>18 days late</span>
+                Mehta Traders, INV-1042
+                <span className={cn("block", small)}>₹52,400, 18 days overdue</span>
               </span>
               <button
                 type="button"
@@ -498,21 +491,21 @@ function HomeScreen() {
 const pipeline: [stage: string, total: string, deals: [string, string, string, string][]][] = [
   [
     "New",
-    "₹88,000",
+    "₹88,230",
     [
-      ["Patel Hardware", "₹32,000", "NS", "2d"],
-      ["Global Mart", "₹56,000", "AM", "Today"],
+      ["Patel Hardware", "₹31,750", "NS", "2d"],
+      ["Global Mart", "₹56,480", "AM", "Today"],
     ],
   ],
   [
     "Proposal",
     "₹3.2L",
     [
-      ["Acme Industries", "₹2,40,000", "MS", "5d"],
-      ["Sunrise Retail", "₹84,000", "NS", "1d"],
+      ["Acme Industries", "₹2,38,600", "MS", "5d"],
+      ["Sunrise Retail", "₹83,900", "NS", "1d"],
     ],
   ],
-  ["Won", "₹1.3L", [["Mehta Traders", "₹1,29,000", "AM", "28 Dec"]]],
+  ["Won", "₹1.3L", [["Mehta Traders", "₹1,28,740", "AM", "28 Dec"]]],
 ];
 
 function DealsScreen() {
@@ -551,11 +544,18 @@ function DealsScreen() {
   );
 }
 
-const stock: [item: string, sku: string, left: number, reorder: number, lasts: string][] = [
-  ["PVC pipe, 1 inch", "PV-100", 84, 150, "Till Friday"],
-  ["Steel sheet, 2 mm", "ST-220", 1240, 400, "3 weeks"],
-  ["Copper wire, 2.5 mm", "CW-025", 310, 200, "2 weeks"],
-  ["Door hinges, 4 inch", "DH-040", 2900, 500, "2 months"],
+const stock: [
+  item: string,
+  sku: string,
+  left: number,
+  reorder: number,
+  unit: string,
+  lasts: string,
+][] = [
+  ["PVC pipe, 1 inch", "PV-100", 84, 150, "pcs", "Till Friday"],
+  ["Steel sheet, 2 mm", "ST-220", 1240, 400, "kg", "3 weeks"],
+  ["Copper wire, 2.5 mm", "CW-025", 310, 200, "m", "2 weeks"],
+  ["Door hinges, 4 inch", "DH-040", 2900, 500, "pcs", "2 months"],
 ];
 const th = "px-3 py-2 font-medium sm:px-4";
 const td = "px-3 py-2.5 sm:px-4";
@@ -574,14 +574,14 @@ function StockScreen() {
           </tr>
         </thead>
         <tbody className="divide-y divide-white/10">
-          {stock.map(([item, sku, left, reorder, lasts]) => {
+          {stock.map(([item, sku, left, reorder, unit, lasts]) => {
             const low = left < reorder;
             return (
               <tr key={item}>
                 <td className={td}>{item}</td>
                 <td className={cn(td, "hidden text-neutral-500 sm:table-cell")}>{sku}</td>
                 <td className={cn(td, "text-right tabular-nums", low && "text-[#ff4d31]")}>
-                  {left.toLocaleString("en-IN")}
+                  {left.toLocaleString("en-IN")} {unit}
                 </td>
                 <td
                   className={cn(
@@ -589,7 +589,7 @@ function StockScreen() {
                     "hidden text-right text-neutral-500 tabular-nums sm:table-cell",
                   )}
                 >
-                  {reorder.toLocaleString("en-IN")}
+                  {reorder.toLocaleString("en-IN")} {unit}
                 </td>
                 <td className={cn(td, "text-right", low ? "text-[#ff4d31]" : "text-neutral-400")}>
                   {lasts}
@@ -604,9 +604,9 @@ function StockScreen() {
 }
 
 const owed: [name: string, invoice: string, amount: string, late: string][] = [
-  ["Mehta Traders", "INV-1042", "₹52,000", "18 days"],
-  ["Sunrise Retail", "INV-1051", "₹39,400", "9 days"],
-  ["Global Mart", "INV-1060", "₹22,000", "4 days"],
+  ["Mehta Traders", "INV-1042", "₹52,400", "18 days"],
+  ["Sunrise Retail", "INV-1051", "₹39,180", "9 days"],
+  ["Global Mart", "INV-1060", "₹21,960", "4 days"],
 ];
 
 function MoneyScreen() {
@@ -614,9 +614,9 @@ function MoneyScreen() {
     <div className="space-y-3">
       <Figures
         items={[
-          ["Came in, December", "₹9.6L", "+8% on November", "up"],
-          ["Went out", "₹6.2L", "Suppliers and payroll"],
-          ["To collect", "₹2.1L", "3 invoices late", "late"],
+          ["Came in, December", "₹1.18Cr", "+8% on November", "up"],
+          ["Went out", "₹96.4L", "Suppliers ₹78L, payroll ₹18.4L"],
+          ["To collect", "₹14.6L", "₹1.1L overdue", "late"],
         ]}
       />
       <div className={cn(box, "overflow-hidden")}>
@@ -626,7 +626,7 @@ function MoneyScreen() {
               <th className={th}>Customer</th>
               <th className={cn(th, "hidden sm:table-cell")}>Invoice</th>
               <th className={cn(th, "text-right")}>Amount</th>
-              <th className={cn(th, "text-right")}>Late by</th>
+              <th className={cn(th, "text-right")}>Overdue</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/10">
@@ -738,17 +738,21 @@ function Phone({
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-green-600 text-white">
               <MessageCircle className="h-3.5 w-3.5" />
             </span>
-            <span className="text-[11px] leading-snug">
-              <span className="block font-semibold">New lead, scored hot</span>
-              Rohan Kapoor wants 200 m of copper wire. Given to Neha.
+            <span className="min-w-0 flex-1 text-[11px] leading-snug">
+              <span className="flex justify-between text-neutral-500">
+                WhatsApp <span>now</span>
+              </span>
+              <span className="block font-semibold">Rohan Kapoor</span>
+              Need 200 m copper wire 2.5 mm, please send rate
             </span>
           </motion.div>
         )}
       </AnimatePresence>
       <p className="mt-5 text-2xl font-semibold tracking-tight">Hi, Meera</p>
-      <div className="mt-4 rounded-2xl bg-[#ff4d31] bg-[linear-gradient(135deg,rgba(255,255,255,0.25),transparent_60%)] p-4 text-white shadow-lg shadow-[#ff4d31]/40">
-        <p className="text-xs">Cash to collect</p>
-        <p className="mt-1 text-3xl font-bold tracking-tight">₹2,14,500</p>
+      <div className="mt-4 rounded-2xl bg-[#ff4d31] p-4 text-white">
+        <p className="text-xs">To collect</p>
+        <p className="mt-1 text-3xl font-bold tracking-tight">₹14,62,300</p>
+        <p className="mt-0.5 text-xs text-white/80">₹1,13,540 overdue</p>
       </div>
       <p className="mt-5 text-sm font-semibold">Waiting for you</p>
       <ul className="mt-2 divide-y divide-neutral-200">

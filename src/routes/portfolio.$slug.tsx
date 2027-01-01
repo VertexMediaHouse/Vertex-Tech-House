@@ -289,7 +289,7 @@ function ProjectPage({ project: p }: { project: Project }) {
 
   return (
     <PageShell>
-      <section className="dark relative -mt-20 overflow-hidden bg-black bg-[radial-gradient(58%_60%_at_50%_116%,#ff4d31,rgba(255,77,49,0.8)_34%,rgba(255,77,49,0.36)_62%,transparent_82%)] px-4 pt-32 pb-28 text-center text-white sm:px-6 md:px-8 md:pt-40 md:pb-36">
+      <section className="dark relative -mt-24 overflow-hidden bg-black bg-[radial-gradient(58%_60%_at_50%_116%,#ff4d31,rgba(255,77,49,0.8)_34%,rgba(255,77,49,0.36)_62%,transparent_82%)] px-4 pt-32 pb-28 text-center text-white sm:px-6 md:px-8 md:pt-40 md:pb-36">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-80 [background:linear-gradient(rgba(255,255,255,0.19)_1px,transparent_1px)_50%_0/46px_46px,linear-gradient(90deg,rgba(255,255,255,0.19)_1px,transparent_1px)_50%_0/46px_46px] [mask-image:radial-gradient(56%_80%_at_50%_40%,transparent_52%,black_92%)]"

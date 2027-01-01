@@ -18,10 +18,10 @@ export function PageHero({
   visual?: React.ReactNode;
 }) {
   return (
-    <section className="dark relative -mt-20 overflow-hidden bg-black px-4 pt-36 pb-28 text-white sm:px-6 md:px-8 md:pt-44 md:pb-36">
+    <section className="dark relative -mt-24 overflow-hidden bg-black px-4 pt-36 pb-28 text-white sm:px-6 md:px-8 md:pt-44 md:pb-36">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,black,transparent)]"
+        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:58px_58px] [background-position:center_top] [mask-image:linear-gradient(90deg,transparent,black_10%,black_28%,transparent_42%,transparent_58%,black_72%,black_90%,transparent),linear-gradient(black_10%,black_60%,transparent_85%)] [mask-composite:intersect]"
       />
       <div
         aria-hidden
