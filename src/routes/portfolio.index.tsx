@@ -69,7 +69,7 @@ function PortfolioPage() {
             aria-label="Filter projects"
             className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1 shadow-[0_10px_30px_-18px_rgba(58,18,10,0.4)] ring-1 ring-black/5 [scrollbar-width:none] dark:bg-neutral-900 dark:ring-white/10"
           >
-            {filters.map(([label, test], i) => (
+            {filters.map(([label], i) => (
               <button
                 key={label}
                 type="button"
@@ -89,10 +89,7 @@ function PortfolioPage() {
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 )}
-                <span className="relative">
-                  {label}{" "}
-                  <span className="tabular-nums opacity-60">{ordered.filter(test).length}</span>
-                </span>
+                <span className="relative">{label}</span>
               </button>
             ))}
           </div>
