@@ -79,7 +79,7 @@ export const services: Record<ServiceSlug, Service> = {
       subtitle:
         "Book a free call. We'll look at how your team works and tell you what's worth automating, what it would take and what it would save.",
     },
-    work: ["effinanceforacc-mailer"],
+    work: [],
     shots: [
       {
         src: "/assets/imgs/Construction_Automation.png",
@@ -250,7 +250,7 @@ export const services: Record<ServiceSlug, Service> = {
         "Book a free call. Walk us through how the business runs today and we'll outline what your ERP should cover first.",
     },
     // TODO(content): add client ERP builds; Vertex OS is our own.
-    work: ["vertex-os"],
+    work: [],
     after: ErpModules,
     deliverables: [
       {
@@ -318,7 +318,7 @@ export const services: Record<ServiceSlug, Service> = {
       subtitle:
         "Book a free call. We'll look at how your team sells today and outline the CRM that fits it.",
     },
-    work: ["vertex-reality", "selverra", "luxerefy"],
+    work: ["selverra", "luxerefy"],
     after: CrmModules,
     deliverables: [
       {

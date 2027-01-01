@@ -12,8 +12,8 @@ import {
 } from "framer-motion";
 import {
   Box,
-  Check,
   ChevronRight,
+  ChevronsUpDown,
   Filter,
   LayoutGrid,
   MessageCircle,
@@ -56,7 +56,8 @@ export function Hero() {
       const t = track.current;
       const st = sticky.current;
       if (!t || !st) return;
-      const pinTop = Math.max(88, (window.innerHeight - st.offsetHeight) / 2);
+      const pinTop =
+        window.innerWidth < 640 ? 88 : Math.max(88, (window.innerHeight - st.offsetHeight) / 2);
       top.set(pinTop);
       start.set(t.getBoundingClientRect().top + window.scrollY - pinTop);
     };
@@ -162,17 +163,20 @@ export function Hero() {
 
 /* ------------------------------------------------------------------ dashboard */
 
+// [icon, screen, count badge in the sidebar]
 const screens = {
-  Home: [LayoutGrid, HomeScreen],
-  Deals: [Filter, DealsScreen],
-  Stock: [Box, StockScreen],
-  Money: [Wallet, MoneyScreen],
-  People: [Users, PeopleScreen],
+  Home: [LayoutGrid, HomeScreen, ""],
+  Deals: [Filter, DealsScreen, "5"],
+  Stock: [Box, StockScreen, "1"],
+  Money: [Wallet, MoneyScreen, "3"],
+  People: [Users, PeopleScreen, "3"],
 } as const;
 type Screen = keyof typeof screens;
 
-const card = "rounded-2xl border border-white/10 bg-white/[0.04] p-3 sm:p-4";
-const label = "text-xs text-neutral-400 sm:text-[13px]";
+const box = "rounded-xl border border-white/10";
+const small = "text-[11px] text-neutral-500";
+const act =
+  "shrink-0 rounded-md border border-white/15 px-2.5 py-1 text-xs font-medium transition-colors hover:bg-white/10 disabled:border-transparent disabled:text-green-500";
 
 function Dashboard({
   inner,
@@ -224,68 +228,95 @@ function Dashboard({
 
   const names = Object.keys(screens) as Screen[];
   return (
-    <div className="relative rounded-[1.9rem] bg-gradient-to-b from-white/25 via-white/10 to-white/5 p-px shadow-[0_40px_120px_-30px_rgba(0,0,0,1)] lg:w-[77%]">
-      <div className="rounded-[1.85rem] bg-neutral-900/90 p-1.5 backdrop-blur">
-        <div className="flex flex-col overflow-hidden rounded-[1.4rem] bg-neutral-950 sm:flex-row">
-          <nav
-            aria-label="Sample dashboard"
-            className="flex shrink-0 gap-1 overflow-x-auto border-b border-white/10 p-2 sm:w-24 sm:flex-col sm:items-center sm:border-r sm:border-b-0 sm:py-5"
-          >
-            <span className="mb-3 hidden h-10 w-10 place-items-center rounded-xl bg-[#ff4d31] sm:grid">
-              <Logo className="h-5 w-5 brightness-0 invert" />
+    <div className="relative rounded-[1.4rem] bg-white/[0.06] p-1 shadow-[0_40px_120px_-30px_rgba(0,0,0,1)] ring-1 ring-white/10 lg:w-[77%]">
+      <div className="flex flex-col overflow-hidden rounded-[1.1rem] bg-neutral-950 sm:flex-row">
+        <nav
+          aria-label="Sample dashboard"
+          className="order-last grid shrink-0 grid-cols-5 gap-1 border-t border-white/10 p-1.5 sm:order-none sm:flex sm:w-16 sm:flex-col sm:border-t-0 sm:border-r sm:p-2 lg:w-52 lg:p-3"
+        >
+          <div className="mb-3 hidden items-center gap-2.5 p-1 sm:flex">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#ff4d31]">
+              <Logo className="h-4 w-4 brightness-0 invert" />
             </span>
-            {names.map((s, i) => {
-              const Icon = screens[s][0];
-              return (
-                <button
-                  key={s}
-                  type="button"
-                  aria-current={active === i ? "true" : undefined}
-                  onClick={() => go(i)}
-                  className={cn(
-                    "flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-[13px] text-neutral-400 transition-colors hover:text-white sm:w-full sm:flex-col sm:gap-1 sm:px-0 sm:py-2.5",
-                    active === i && "bg-white/10 text-white",
-                  )}
-                >
-                  <Icon className={cn("h-4 w-4", active === i && "text-[#ff4d31]")} aria-hidden />
-                  {s}
-                </button>
-              );
-            })}
-          </nav>
+            <span className="hidden min-w-0 flex-1 leading-tight lg:block">
+              <span className="block truncate text-[13px] font-semibold">Kaveri Hardware</span>
+              <span className={small}>Ahmedabad</span>
+            </span>
+            <ChevronsUpDown className="hidden h-3.5 w-3.5 text-neutral-500 lg:block" aria-hidden />
+          </div>
+          {names.map((s, i) => {
+            const [Icon, , count] = screens[s];
+            return (
+              <button
+                key={s}
+                type="button"
+                aria-current={active === i ? "true" : undefined}
+                onClick={() => go(i)}
+                className={cn(
+                  "flex flex-col items-center gap-1 rounded-lg py-2 text-[11px] text-neutral-400 transition-colors hover:bg-white/5 hover:text-white sm:py-2.5 lg:flex-row lg:gap-2.5 lg:px-2.5 lg:py-2 lg:text-[13px]",
+                  active === i && "bg-white/[0.08] text-white",
+                )}
+              >
+                <Icon className="h-4 w-4 shrink-0" aria-hidden />
+                <span className="sm:max-lg:sr-only">{s}</span>
+                {count && (
+                  <span className="ml-auto hidden rounded-md bg-white/10 px-1.5 text-[11px] text-neutral-300 tabular-nums lg:block">
+                    {count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+          <div className="mt-auto hidden items-center gap-2.5 border-t border-white/10 px-1 pt-3 sm:flex">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-neutral-800 text-[11px] font-semibold">
+              MS
+            </span>
+            <span className="hidden text-[13px] leading-tight lg:block">
+              Meera Shah
+              <span className={cn("block", small)}>Owner</span>
+            </span>
+          </div>
+        </nav>
 
-          <div className="min-w-0 flex-1 p-4 sm:p-6 md:p-7">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xl font-semibold md:text-2xl">{today.greeting}, Meera</p>
-                <p className="mt-0.5 text-sm text-neutral-400">{today.date}</p>
-              </div>
-              <a href="#ai" className={cn(orangeBtn, "shrink-0 px-4 py-2 text-sm")}>
-                <Sparkles className="h-4 w-4" aria-hidden />
-                Ask AI
-              </a>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+            <div className="min-w-0">
+              <p className="truncate text-[15px] font-semibold sm:text-base">
+                {today.greeting}, Meera
+              </p>
+              <p className="text-xs text-neutral-500">{today.date}</p>
             </div>
-            {/* overflow-clip, not hidden: focus can't scroll it, so the page scroll stays in charge */}
-            <div
-              ref={view}
-              className="mt-5 h-[22rem] overflow-clip [mask-image:linear-gradient(to_bottom,black_92%,transparent)]"
+            <a
+              href="#ai"
+              className="flex h-9 shrink-0 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-[13px] text-neutral-400 transition-colors hover:border-white/20 hover:text-white sm:w-72"
             >
-              <motion.div ref={feed} style={{ y }} className="relative space-y-8 pb-4">
-                {names.map((s, i) => {
-                  const Body = screens[s][1];
-                  return (
-                    <section
-                      key={s}
-                      aria-label={s}
-                      onFocus={(e) => e.target.matches(":focus-visible") && go(i)}
-                    >
-                      {i > 0 && <p className="mb-3 text-sm font-semibold text-neutral-300">{s}</p>}
-                      <Body />
-                    </section>
-                  );
-                })}
-              </motion.div>
-            </div>
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#ff4d31]" aria-hidden />
+              <span className="truncate max-sm:sr-only">Ask about your business</span>
+              <kbd className="ml-auto hidden rounded border whitespace-nowrap border-white/10 px-1.5 font-sans text-[10px] text-neutral-500 sm:block">
+                Ctrl K
+              </kbd>
+            </a>
+          </div>
+          {/* overflow-clip, not hidden: focus can't scroll it, so the page scroll stays in charge */}
+          <div
+            ref={view}
+            className="h-[min(23rem,calc(100svh_-_21rem))] overflow-clip px-3 [mask-image:linear-gradient(to_bottom,black,black_calc(100%_-_28px),transparent)] sm:h-[22rem] sm:px-5"
+          >
+            <motion.div ref={feed} style={{ y }} className="relative space-y-7 pt-4 pb-4">
+              {names.map((s, i) => {
+                const Body = screens[s][1];
+                return (
+                  <section
+                    key={s}
+                    aria-label={s}
+                    onFocus={(e) => e.target.matches(":focus-visible") && go(i)}
+                  >
+                    {i > 0 && <p className="mb-2.5 text-[13px] font-semibold">{s}</p>}
+                    <Body />
+                  </section>
+                );
+              })}
+            </motion.div>
           </div>
         </div>
       </div>
@@ -307,105 +338,210 @@ function useToday() {
   return t;
 }
 
-function Stat({ name, value, note }: { name: string; value: string; note?: string }) {
+/** A row of figures split by hairlines: two across on phones, all across from `sm`. */
+function Figures({
+  items,
+}: {
+  items: [name: string, value: string, note: string, tone?: "up" | "late"][];
+}) {
   return (
-    <div className={card}>
-      <p className={label}>{name}</p>
-      <p className="mt-1 text-lg font-semibold tabular-nums sm:text-2xl">{value}</p>
-      {note && <p className="mt-1 text-xs text-neutral-500">{note}</p>}
-    </div>
+    <dl
+      className={cn(
+        box,
+        "grid grid-cols-2",
+        items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4",
+      )}
+    >
+      {items.map(([name, value, note, tone], i) => (
+        <div
+          key={name}
+          className={cn(
+            "border-white/10 px-3 py-2.5 sm:px-4 sm:py-3",
+            i % 2 === 1 && "border-l",
+            i > 1 && "max-sm:border-t",
+            i > 0 && "sm:border-l",
+          )}
+        >
+          <dt className="text-xs text-neutral-500">{name}</dt>
+          <dd className="mt-0.5 text-lg font-semibold tabular-nums sm:text-xl">{value}</dd>
+          <dd
+            className={cn(
+              small,
+              tone === "up" && "text-green-500",
+              tone === "late" && "text-[#ff4d31]",
+            )}
+          >
+            {note}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 const revenue = [34, 52, 41, 60, 48, 66, 58, 72, 63, 80, 74, 100];
 
+/** Sample revenue line for the last 12 months, with faint guide lines and month initials. */
+function RevenueChart() {
+  const w = 300;
+  const h = 90;
+  const line = revenue
+    .map((v, i) => `${(i / (revenue.length - 1)) * w},${h - (v / 100) * (h - 10) - 2}`)
+    .join(" ");
+  return (
+    <div aria-hidden className="mt-3">
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="h-24 w-full">
+        {[0.25, 0.5, 0.75].map((f) => (
+          <line
+            key={f}
+            x1="0"
+            x2={w}
+            y1={h * f}
+            y2={h * f}
+            stroke="rgba(255,255,255,0.07)"
+            strokeDasharray="2 4"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+        <polygon points={`0,${h} ${line} ${w},${h}`} fill="rgba(255,77,49,0.1)" />
+        <polyline
+          points={line}
+          fill="none"
+          stroke="#ff4d31"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <div className="mt-1.5 flex justify-between text-[10px] text-neutral-600">
+        {[..."JFMAMJJASOND"].map((m, i) => (
+          <span key={i}>{m}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function HomeScreen() {
-  const [approved, setApproved] = useState(false);
+  const [ordered, setOrdered] = useState(false);
+  const [reminded, setReminded] = useState(false);
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        <Stat name="New leads" value="248" />
-        <Stat name="Deals won" value="$84,200" />
-        <Stat name="Orders to ship" value="36" />
-      </div>
-      <div className="grid gap-3 md:grid-cols-[1.5fr_1fr]">
-        <div className={card}>
-          <p className={label}>Revenue, December</p>
-          <p className="mt-1 text-2xl font-semibold">$84,000</p>
-          <div aria-hidden className="mt-4 flex h-32 items-end gap-1.5">
-            {revenue.map((h, i) => (
-              <span
-                key={i}
-                style={{ height: `${h}%` }}
-                className={cn(
-                  "flex-1 rounded-md",
-                  i === revenue.length - 1
-                    ? "bg-gradient-to-t from-[#ff4d31]/40 to-[#ff4d31]"
-                    : "bg-gradient-to-t from-white/5 to-white/20",
-                )}
-              />
-            ))}
+      <Figures
+        items={[
+          ["New leads", "248", "+12% on last week", "up"],
+          ["Deals won", "₹8.4L", "9 this month"],
+          ["Orders to ship", "36", "8 due today"],
+          ["To collect", "₹2.1L", "3 invoices late", "late"],
+        ]}
+      />
+      <div className="grid gap-3 md:grid-cols-[1.3fr_1fr]">
+        <div className={cn(box, "p-3 sm:p-4")}>
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-[13px] font-medium">Revenue</p>
+            <p className={small}>Last 12 months</p>
           </div>
-        </div>
-        <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[radial-gradient(ellipse_at_100%_100%,rgba(255,77,49,0.55),transparent_70%)] p-4">
-          <Sparkles className="h-5 w-5 text-white" aria-hidden />
-          <p className="mt-6 text-lg leading-snug font-medium">
-            {approved
-              ? "Order sent to Shree Metals. Delivery on Thursday."
-              : "PVC pipe runs out on Friday. I drafted the order."}
+          <p className="mt-1 text-xl font-semibold tabular-nums">
+            ₹8.4L <span className="text-xs font-normal text-green-500">+14%</span>
           </p>
-          <button
-            type="button"
-            onClick={() => setApproved(true)}
-            disabled={approved}
-            className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-5 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-neutral-200 disabled:bg-white/15 disabled:text-white"
-          >
-            {approved && <Check className="h-4 w-4" aria-hidden />}
-            {approved ? "Approved" : "Approve"}
-          </button>
+          <RevenueChart />
+        </div>
+        <div className={box}>
+          <p className="border-b border-white/10 px-3 py-2.5 text-[13px] font-medium sm:px-4">
+            Needs you
+          </p>
+          <ul className="divide-y divide-white/10 text-[13px]">
+            <li className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-1 text-[11px] text-[#ff4d31]">
+                  <Sparkles className="h-3 w-3" aria-hidden />
+                  Suggested
+                </span>
+                {ordered
+                  ? "Order sent to Shree Metals, arriving Thursday"
+                  : "PVC pipe runs out Friday. Reorder 500?"}
+              </span>
+              <button
+                type="button"
+                className={act}
+                disabled={ordered}
+                onClick={() => setOrdered(true)}
+              >
+                {ordered ? "Sent" : "Approve"}
+              </button>
+            </li>
+            <li className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
+              <span className="min-w-0 flex-1">
+                Mehta Traders owes ₹52,000
+                <span className={cn("block", small)}>18 days late</span>
+              </span>
+              <button
+                type="button"
+                className={act}
+                disabled={reminded}
+                onClick={() => setReminded(true)}
+              >
+                {reminded ? "Reminded" : "Remind"}
+              </button>
+            </li>
+            <li className="px-3 py-2.5 sm:px-4">
+              December payroll is ready
+              <span className={cn("block", small)}>46 people, ₹18.4L</span>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
   );
 }
 
-const pipeline: [stage: string, deals: [string, string][]][] = [
+const pipeline: [stage: string, total: string, deals: [string, string, string, string][]][] = [
   [
     "New",
+    "₹88,000",
     [
-      ["Patel Hardware", "$3,200"],
-      ["Global Mart", "$5,600"],
+      ["Patel Hardware", "₹32,000", "NS", "2d"],
+      ["Global Mart", "₹56,000", "AM", "Today"],
     ],
   ],
   [
     "Proposal",
+    "₹3.2L",
     [
-      ["Acme Industries", "$24,000"],
-      ["Sunrise Retail", "$8,400"],
+      ["Acme Industries", "₹2,40,000", "MS", "5d"],
+      ["Sunrise Retail", "₹84,000", "NS", "1d"],
     ],
   ],
-  ["Won", [["Mehta Traders", "$12,900"]]],
+  ["Won", "₹1.3L", [["Mehta Traders", "₹1,29,000", "AM", "28 Dec"]]],
 ];
 
 function DealsScreen() {
   return (
     <div className="grid gap-3 sm:grid-cols-3">
-      {pipeline.map(([stage, deals]) => (
-        <div key={stage} className="rounded-2xl bg-white/[0.03] p-3">
-          <p className="flex items-center gap-2 px-1 text-[13px] text-neutral-400">
+      {pipeline.map(([stage, total, deals]) => (
+        <div key={stage}>
+          <p className="flex items-center gap-2 px-0.5 text-xs text-neutral-400">
             <span
               className={cn(
                 "h-1.5 w-1.5 rounded-full",
                 stage === "Won" ? "bg-green-500" : "bg-[#ff4d31]",
               )}
             />
-            {stage} · {deals.length}
+            {stage}
+            <span className="text-neutral-600">{deals.length}</span>
+            <span className="ml-auto tabular-nums">{total}</span>
           </p>
-          <ul className="mt-3 space-y-2">
-            {deals.map(([name, value]) => (
-              <li key={name} className={card}>
-                <p className="text-sm font-medium">{name}</p>
-                <p className="mt-1 text-lg font-semibold tabular-nums">{value}</p>
+          <ul className="mt-2 space-y-1.5">
+            {deals.map(([name, value, owner, age]) => (
+              <li key={name} className="rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
+                <p className="text-[13px] font-medium">{name}</p>
+                <p className="mt-1 flex items-center gap-2 text-xs text-neutral-400">
+                  <span className="tabular-nums">{value}</span>
+                  <span className="ml-auto text-neutral-600">{age}</span>
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-neutral-800 text-[9px] font-semibold text-neutral-300">
+                    {owner}
+                  </span>
+                </p>
               </li>
             ))}
           </ul>
@@ -415,95 +551,142 @@ function DealsScreen() {
   );
 }
 
-const stock: [item: string, left: number, max: number, note: string][] = [
-  ["PVC pipe, 1 inch", 84, 600, "Runs out Friday"],
-  ["Steel sheet, 2 mm", 1240, 2000, "3 weeks left"],
-  ["Copper wire", 310, 800, "2 weeks left"],
-  ["Door hinges", 2900, 3500, "Plenty"],
+const stock: [item: string, sku: string, left: number, reorder: number, lasts: string][] = [
+  ["PVC pipe, 1 inch", "PV-100", 84, 150, "Till Friday"],
+  ["Steel sheet, 2 mm", "ST-220", 1240, 400, "3 weeks"],
+  ["Copper wire, 2.5 mm", "CW-025", 310, 200, "2 weeks"],
+  ["Door hinges, 4 inch", "DH-040", 2900, 500, "2 months"],
 ];
+const th = "px-3 py-2 font-medium sm:px-4";
+const td = "px-3 py-2.5 sm:px-4";
 
 function StockScreen() {
   return (
-    <ul className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04]">
-      {stock.map(([item, left, max, note]) => {
-        const low = left / max < 0.2;
-        return (
-          <li key={item} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 p-4">
-            <p className="text-sm font-medium">{item}</p>
-            <p className={cn("text-sm tabular-nums", low ? "text-[#ff4d31]" : "text-neutral-400")}>
-              {left.toLocaleString("en-US")} left
-            </p>
-            <span className="h-1.5 overflow-hidden rounded-full bg-white/10">
-              <span
-                className={cn("block h-full rounded-full", low ? "bg-[#ff4d31]" : "bg-white/60")}
-                style={{ width: `${(left / max) * 100}%` }}
-              />
-            </span>
-            <p className="text-xs text-neutral-500">{note}</p>
-          </li>
-        );
-      })}
-    </ul>
+    <div className={cn(box, "overflow-hidden")}>
+      <table className="w-full text-[13px]">
+        <thead className="bg-white/[0.03] text-left text-[11px] text-neutral-500">
+          <tr>
+            <th className={th}>Item</th>
+            <th className={cn(th, "hidden sm:table-cell")}>SKU</th>
+            <th className={cn(th, "text-right")}>On hand</th>
+            <th className={cn(th, "hidden text-right sm:table-cell")}>Reorder at</th>
+            <th className={cn(th, "text-right")}>Lasts</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-white/10">
+          {stock.map(([item, sku, left, reorder, lasts]) => {
+            const low = left < reorder;
+            return (
+              <tr key={item}>
+                <td className={td}>{item}</td>
+                <td className={cn(td, "hidden text-neutral-500 sm:table-cell")}>{sku}</td>
+                <td className={cn(td, "text-right tabular-nums", low && "text-[#ff4d31]")}>
+                  {left.toLocaleString("en-IN")}
+                </td>
+                <td
+                  className={cn(
+                    td,
+                    "hidden text-right text-neutral-500 tabular-nums sm:table-cell",
+                  )}
+                >
+                  {reorder.toLocaleString("en-IN")}
+                </td>
+                <td className={cn(td, "text-right", low ? "text-[#ff4d31]" : "text-neutral-400")}>
+                  {lasts}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
-const owed: [name: string, amount: string, late: string][] = [
-  ["Mehta Traders", "$5,200", "18 days late"],
-  ["Sunrise Retail", "$3,940", "9 days late"],
-  ["Global Mart", "$2,200", "4 days late"],
+const owed: [name: string, invoice: string, amount: string, late: string][] = [
+  ["Mehta Traders", "INV-1042", "₹52,000", "18 days"],
+  ["Sunrise Retail", "INV-1051", "₹39,400", "9 days"],
+  ["Global Mart", "INV-1060", "₹22,000", "4 days"],
 ];
 
 function MoneyScreen() {
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        <Stat name="Came in, December" value="$96,300" />
-        <Stat name="Went out" value="$61,850" />
-        <Stat name="To collect" value="$21,450" />
+      <Figures
+        items={[
+          ["Came in, December", "₹9.6L", "+8% on November", "up"],
+          ["Went out", "₹6.2L", "Suppliers and payroll"],
+          ["To collect", "₹2.1L", "3 invoices late", "late"],
+        ]}
+      />
+      <div className={cn(box, "overflow-hidden")}>
+        <table className="w-full text-[13px]">
+          <thead className="bg-white/[0.03] text-left text-[11px] text-neutral-500">
+            <tr>
+              <th className={th}>Customer</th>
+              <th className={cn(th, "hidden sm:table-cell")}>Invoice</th>
+              <th className={cn(th, "text-right")}>Amount</th>
+              <th className={cn(th, "text-right")}>Late by</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-white/10">
+            {owed.map(([name, invoice, amount, late]) => (
+              <tr key={name}>
+                <td className={td}>{name}</td>
+                <td className={cn(td, "hidden text-neutral-500 sm:table-cell")}>{invoice}</td>
+                <td className={cn(td, "text-right tabular-nums")}>{amount}</td>
+                <td className={cn(td, "text-right text-[#ff4d31]")}>{late}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <ul className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04]">
-        {owed.map(([name, amount, late]) => (
-          <li key={name} className="flex items-center justify-between gap-4 p-4 text-sm">
-            <span className="font-medium">{name}</span>
-            <span className="text-neutral-400 tabular-nums">
-              {amount}, {late}
-            </span>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
 
 const requests: [who: string, what: string][] = [
   ["Neha Shah", "Leave on Friday"],
-  ["Arjun Mehta", "Travel expense, $120"],
-  ["December payroll", "$38,400, ready to release"],
+  ["Arjun Mehta", "Travel expense, ₹1,200"],
+  ["December payroll", "46 people, ₹18.4L"],
 ];
 
 function PeopleScreen() {
   const [done, setDone] = useState<string[]>([]);
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        <Stat name="In today" value="42 of 46" />
-        <Stat name="On leave" value="3" />
-        <Stat name="Open roles" value="2" />
+      <div className={cn(box, "p-3 sm:p-4")}>
+        <p className="flex items-baseline justify-between gap-3 text-[13px]">
+          <span className="font-medium">In today</span>
+          <span className="text-neutral-400 tabular-nums">42 of 46, 3 on leave</span>
+        </p>
+        {/* one tick per person: in, on leave, not in yet */}
+        <div aria-hidden className="mt-3 flex gap-[3px]">
+          {Array.from({ length: 46 }, (_, i) => (
+            <span
+              key={i}
+              className={cn(
+                "h-5 flex-1 rounded-[2px]",
+                i < 42 ? "bg-white/50" : i < 45 ? "bg-[#ff4d31]/60" : "bg-white/10",
+              )}
+            />
+          ))}
+        </div>
       </div>
-      <ul className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04]">
+      <ul className={cn(box, "divide-y divide-white/10 text-[13px]")}>
         {requests.map(([who, what]) => (
-          <li key={who} className="flex items-center justify-between gap-4 p-4 text-sm">
-            <span>
-              <span className="block font-medium">{who}</span>
-              <span className="text-neutral-400">{what}</span>
+          <li key={who} className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
+            <span className="min-w-0 flex-1">
+              {who}
+              <span className={cn("block", small)}>{what}</span>
             </span>
             <button
               type="button"
+              className={act}
               disabled={done.includes(who)}
               onClick={() => setDone((d) => [...d, who])}
-              className="shrink-0 rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold transition-colors hover:bg-white/10 disabled:border-transparent disabled:text-green-500"
             >
-              {done.includes(who) ? "Done" : "Approve"}
+              {done.includes(who) ? "Approved" : "Approve"}
             </button>
           </li>
         ))}
@@ -557,7 +740,7 @@ function Phone({
             </span>
             <span className="text-[11px] leading-snug">
               <span className="block font-semibold">New lead, scored hot</span>
-              Rohan Kapoor asked about a two-bed flat. Given to Neha.
+              Rohan Kapoor wants 200 m of copper wire. Given to Neha.
             </span>
           </motion.div>
         )}
@@ -565,7 +748,7 @@ function Phone({
       <p className="mt-5 text-2xl font-semibold tracking-tight">Hi, Meera</p>
       <div className="mt-4 rounded-2xl bg-[#ff4d31] bg-[linear-gradient(135deg,rgba(255,255,255,0.25),transparent_60%)] p-4 text-white shadow-lg shadow-[#ff4d31]/40">
         <p className="text-xs">Cash to collect</p>
-        <p className="mt-1 text-3xl font-bold tracking-tight">$21,450</p>
+        <p className="mt-1 text-3xl font-bold tracking-tight">₹2,14,500</p>
       </div>
       <p className="mt-5 text-sm font-semibold">Waiting for you</p>
       <ul className="mt-2 divide-y divide-neutral-200">

@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import type * as React from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
+  Bell,
   Building2,
+  CalendarDays,
   Check,
+  FileSpreadsheet,
+  Megaphone,
+  Phone,
   Filter,
   Globe,
   LayoutGrid,
-  Mail,
   MessageSquare,
   NotebookTabs,
   Database,
@@ -26,10 +30,7 @@ import { projectImage, type Project } from "./projects";
 /** Short line under each app's name on the portfolio cards. */
 export const appTagline: Record<string, string> = {
   selverra: "Meta ads lead CRM",
-  "vertex-reality": "Real estate broker CRM",
   luxerefy: "Custom CRM",
-  "vertex-os": "Agency ERP we run on",
-  "effinanceforacc-mailer": "Email outreach dashboard",
 };
 
 /** Counts up every `ms` while the returned ref is on screen. */
@@ -56,11 +57,14 @@ function Window({
   badge,
   children,
   innerRef,
+  active = 0,
 }: {
   title: string;
   badge?: React.ReactNode;
   children: React.ReactNode;
   innerRef?: React.Ref<HTMLDivElement>;
+  /** which sidebar icon is lit */
+  active?: number;
 }) {
   const icons = [Filter, Users, MessageSquare, NotebookTabs];
   return (
@@ -74,7 +78,7 @@ function Window({
           <Icon
             key={i}
             aria-hidden
-            className={cn("h-4 w-4", i === 0 ? "text-[#ff4d31]" : "text-neutral-500")}
+            className={cn("h-4 w-4", i === active ? "text-[#ff4d31]" : "text-neutral-500")}
           />
         ))}
       </div>
@@ -155,74 +159,85 @@ function SelverraApp() {
   );
 }
 
-/* ----------------------------------------------------------- Vertex Reality */
+/** Fades a list row up into place, one after another, each time its screen opens. */
+const rowIn = (i: number) => ({
+  initial: { opacity: 0, y: 14 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay: 0.1 + i * 0.12, duration: 0.45, ease: [0.2, 0.9, 0.25, 1] as const },
+});
 
-const enquiries: [what: string, from: string, to: string][] = [
-  ["Two-bed, Bodakdev", "From 99acres", "Neha"],
-  ["Villa, Bopal", "From MagicBricks", "Arjun"],
-  ["Office, SG Highway", "From a property page", "Neha"],
-  ["Shop, Navrangpura", "From 99acres", "Arjun"],
-  ["Three-bed, Thaltej", "From Instagram", "Neha"],
-  ["Plot, Shela", "From a referral", "Arjun"],
+const roles: [role: string, scope: string, sees: string[]][] = [
+  ["Owner", "Whole business", ["Every campaign", "Every lead", "Team results"]],
+  ["Manager", "Their team", ["Team leads", "Assign and move"]],
+  ["Sales person", "Their own list", ["Assigned leads", "Next call"]],
 ];
 
-function RealityApp() {
-  const [ref, tick] = useTick(3000);
-  const [assigning, setAssigning] = useState(false);
-  useEffect(() => {
-    if (!tick) return;
-    // a new enquiry lands unassigned, then gets an owner a moment later
-    setAssigning(true);
-    const id = setTimeout(() => setAssigning(false), 1000);
-    return () => clearTimeout(id);
-  }, [tick]);
-  const newest = tick + 3;
-  const rows = [0, 1, 2, 3].map((k) => newest - k);
+function SelverraRoles() {
   return (
-    <Window innerRef={ref} title="New enquiries">
-      <ul className="relative">
-        <AnimatePresence initial={false}>
-          {rows.map((n, k) => {
-            const [what, from, to] = enquiries[n % enquiries.length];
-            const open = k === 0 && assigning;
-            return (
-              <motion.li
-                key={n}
-                layout
-                initial={{ opacity: 0, y: -16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ type: "spring", stiffness: 300, damping: 28 }}
-                className="flex items-center gap-3 border-b border-neutral-200 py-2 last:border-0 sm:py-3"
-              >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] text-white">
-                  <Building2 className="h-4 w-4" aria-hidden />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-semibold sm:text-sm">
-                    {what}
-                  </span>
-                  <span className="block truncate text-[11px] text-neutral-500 sm:text-xs">
-                    {from}
-                  </span>
-                </span>
-                <span
-                  className={cn(
-                    pill,
-                    "transition-colors",
-                    open ? "bg-neutral-100 text-neutral-500" : green,
-                  )}
-                >
-                  {open ? "Assigning..." : `Given to ${to}`}
-                </span>
-              </motion.li>
-            );
-          })}
-        </AnimatePresence>
+    <Window title="Who sees what" active={1}>
+      <ul className="mt-3 grid gap-2 sm:mt-4 sm:grid-cols-3 sm:gap-3">
+        {roles.map(([role, scope, sees], i) => (
+          <motion.li
+            key={role}
+            {...rowIn(i)}
+            className="rounded-xl bg-neutral-100 p-3 sm:rounded-2xl sm:p-4"
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#ff4d31]/15 text-sm font-semibold text-[#e8462c]">
+              {role[0]}
+            </span>
+            <p className="mt-2 text-sm font-semibold sm:mt-3 sm:text-base">{role}</p>
+            <p className="text-xs text-neutral-500 sm:text-[13px]">{scope}</p>
+            <ul className="mt-1.5 hidden space-y-1 text-[13px] min-[420px]:block sm:mt-2.5">
+              {sees.map((s) => (
+                <li key={s} className="flex items-center gap-1.5">
+                  <Check aria-hidden className="h-3.5 w-3.5 shrink-0 text-green-700" />
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </motion.li>
+        ))}
       </ul>
     </Window>
   );
 }
+
+type Tone = "green" | "orange" | "grey";
+const tones: Record<Tone, string> = {
+  green,
+  orange: "bg-[#ff4d31]/15 text-neutral-900",
+  grey: "bg-neutral-100 text-neutral-600",
+};
+type Row = [icon: React.ElementType, title: string, sub: string, state: string, tone: Tone];
+
+/** Walkthrough screen: rows with an icon, two lines and a status pill. */
+function ListScreen({ title, active, rows }: { title: string; active?: number; rows: Row[] }) {
+  return (
+    <Window title={title} active={active}>
+      <ul className="divide-y divide-neutral-200">
+        {rows.map(([Icon, name, sub, state, tone], i) => (
+          <motion.li key={name} {...rowIn(i)} className="flex items-center gap-3 py-2.5 sm:py-3">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#ff4d31] bg-[linear-gradient(180deg,rgba(255,255,255,0.3),transparent)] text-white">
+              <Icon aria-hidden className="h-4 w-4" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[13px] font-semibold sm:text-sm">{name}</span>
+              <span className="block truncate text-[11px] text-neutral-500 sm:text-xs">{sub}</span>
+            </span>
+            <span className={cn(pill, tones[tone])}>{state}</span>
+          </motion.li>
+        ))}
+      </ul>
+    </Window>
+  );
+}
+
+const tickets: Row[] = [
+  [Filter, "Show city on the lead card", "Raised by the owner", "Done", "green"],
+  [NotebookTabs, "Export leads to a sheet", "Raised by a manager", "In progress", "orange"],
+  [Megaphone, "Filter by ad set", "Raised by sales", "New", "grey"],
+  [Bell, "Alert when a new lead lands", "Raised by the owner", "Done", "green"],
+];
 
 /* ---------------------------------------------------------------- Luxerefy */
 
@@ -274,145 +289,38 @@ function LuxerefyApp() {
   );
 }
 
-/* --------------------------------------------------------------- Vertex OS */
-
-const work: [project: string, company: "VMH" | "VTH", pct: number][] = [
-  ["Brand film edit", "VMH", 70],
-  ["Clinic CRM build", "VTH", 45],
-  ["Reels pack, March", "VMH", 90],
-  ["Stock app, phase 2", "VTH", 20],
-];
-const views = ["All", "VMH", "VTH"] as const;
-
-function VertexOsApp() {
-  const [ref, tick] = useTick(2600);
-  // the company switch flips on its own, and every list follows it
-  const view = views[tick % views.length];
-  const rows = work.filter(([, c]) => view === "All" || c === view);
-  return (
-    <Window
-      innerRef={ref}
-      title="Projects"
-      badge={
-        <span className="flex shrink-0 rounded-full bg-neutral-100 p-0.5 text-[11px] font-semibold sm:text-xs">
-          {views.map((v) => (
-            <span
-              key={v}
-              className={cn(
-                "rounded-full px-2 py-0.5 transition-colors sm:px-2.5",
-                v === view ? "bg-neutral-950 text-white" : "text-neutral-500",
-              )}
-            >
-              {v}
-            </span>
-          ))}
-        </span>
-      }
-    >
-      <ul>
-        <AnimatePresence initial={false} mode="popLayout">
-          {rows.map(([project, company, pct]) => (
-            <motion.li
-              key={project}
-              layout
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              className="flex items-center gap-3 border-b border-neutral-200 py-2 last:border-0 sm:py-3"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold sm:text-sm">
-                  {project}
-                </span>
-                <span className="mt-1.5 block h-1 max-w-40 rounded-full bg-neutral-100">
-                  <span
-                    className={cn(
-                      "block h-full rounded-full",
-                      company === "VMH" ? "bg-neutral-950" : "bg-[#ff4d31]",
-                    )}
-                    style={{ width: `${pct}%` }}
-                  />
-                </span>
-              </span>
-              <span className={cn(pill, "bg-neutral-100 text-neutral-700")}>{company}</span>
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </ul>
-    </Window>
-  );
-}
-
-/* ------------------------------------------------------------------ Mailer */
-
-const batches: [name: string, to: string, size: number][] = [
-  ["Bookkeeping intro", "CPA firms, Texas", 120],
-  ["Tax season follow-up", "Past enquiries", 64],
-  ["Payroll offer", "Small businesses, Florida", 180],
-  ["Monthly newsletter", "Clients", 36],
-];
-
-function MailerApp() {
-  const [ref, tick] = useTick(1700);
-  // batches send one after another; the run restarts once all four are out
-  const step = tick % (batches.length + 2);
-  const state = (i: number) => (step > i + 1 ? "Sent" : step === i + 1 ? "Sending" : "Queued");
-  const total = batches.reduce((s, b) => s + b[2], 0);
-  const sent = batches.reduce((s, b, i) => s + (state(i) === "Sent" ? b[2] : 0), 0);
-  return (
-    <Window
-      innerRef={ref}
-      title="Outreach today"
-      badge={
-        <span className={cn(pill, "bg-neutral-100 text-neutral-700 tabular-nums")}>
-          Sent {sent} of {total}
-        </span>
-      }
-    >
-      <ul>
-        {batches.map(([name, to], i) => {
-          const s = state(i);
-          return (
-            <li
-              key={name}
-              className="flex items-center gap-3 border-b border-neutral-200 py-2 last:border-0 sm:py-3"
-            >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-neutral-100 text-neutral-600">
-                {s === "Sent" ? (
-                  <Check className="h-4 w-4 text-green-700" aria-hidden />
-                ) : (
-                  <Mail className="h-4 w-4" aria-hidden />
-                )}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold sm:text-sm">{name}</span>
-                <span className="block truncate text-[11px] text-neutral-500 sm:text-xs">{to}</span>
-              </span>
-              <span
-                className={cn(
-                  pill,
-                  "transition-colors",
-                  s === "Sent" && green,
-                  s === "Sending" && "bg-[#ff4d31]/10 text-[#c2311b]",
-                  s === "Queued" && "bg-neutral-100 text-neutral-500",
-                )}
-              >
-                {s}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-    </Window>
-  );
-}
-
 const apps: Record<string, () => React.ReactElement> = {
   selverra: SelverraApp,
-  "vertex-reality": RealityApp,
   luxerefy: LuxerefyApp,
-  "vertex-os": VertexOsApp,
-  "effinanceforacc-mailer": MailerApp,
+};
+
+/* Extra walkthrough screens for the case study pages. Sample data, like the cards. */
+
+const listings: Row[] = [
+  [Building2, "Penthouse, Sindhu Bhavan Road", "3 leads, from 99acres", "Matched", "green"],
+  [Building2, "Villa, Shela", "2 leads, from Instagram", "Matched", "green"],
+  [Building2, "Duplex, Thaltej", "Site visit Saturday, a referral", "Visit", "orange"],
+  [Building2, "Bungalow, Bopal", "1 lead, from the website", "New", "grey"],
+];
+const today: Row[] = [
+  [CalendarDays, "Site visit, penthouse", "10:30, Sindhu Bhavan Road", "Confirmed", "green"],
+  [Phone, "Follow-up call", "Villa lead, 12:00", "To do", "grey"],
+  [FileSpreadsheet, "Send the price sheet", "Duplex lead", "Done", "green"],
+  [Users, "Team review", "Sales goals, 17:00", "To do", "grey"],
+];
+
+/** Tabbed screens for a project's case study; the first is the screen its card runs. */
+export const walkthroughs: Record<string, [label: string, Screen: () => React.ReactElement][]> = {
+  selverra: [
+    ["Leads arrive", SelverraApp],
+    ["Each role, its own access", SelverraRoles],
+    ["Requests as tickets", () => <ListScreen title="Tickets" active={3} rows={tickets} />],
+  ],
+  luxerefy: [
+    ["Owned by them", LuxerefyApp],
+    ["Leads on each listing", () => <ListScreen title="Properties" rows={listings} />],
+    ["Today's visits and tasks", () => <ListScreen title="Today" active={3} rows={today} />],
+  ],
 };
 
 /** The running screen for a login-only project, or null if it has none. */
@@ -425,17 +333,17 @@ export function MiniApp({ slug }: { slug: string }) {
 export const stage =
   "relative overflow-hidden rounded-[1.35rem] bg-[#ff4d31] bg-[radial-gradient(ellipse_55%_42%_at_50%_0%,rgba(255,255,255,0.32),transparent_75%),radial-gradient(ellipse_95%_95%_at_50%_0%,transparent_30%,rgba(0,0,0,0.72))]";
 
-/** Dark stage for websites: black, lit orange from below (as in the mockup). */
+/** Dark stage for screenshots: black, lit orange from below (as in the mockup). */
 const ember =
   "relative overflow-hidden rounded-[1.35rem] bg-black bg-[radial-gradient(ellipse_120%_110%_at_50%_100%,rgba(255,77,49,1),rgba(255,77,49,0.6)_45%,rgba(255,77,49,0.12)_85%)]";
 
 /**
  * The visual for a project card. Systems run their sample screen on the orange stage.
- * Websites show the real desktop and phone screenshots on the dark stage; on hover the
- * desktop scrolls through the full page and the phone lifts.
+ * Websites, and apps with real sign-in screenshots (`shots`), show the desktop and phone
+ * screenshots on the dark stage; on hover the desktop scrolls through the full page and the phone lifts.
  */
 export function ProjectStage({ project: p, className }: { project: Project; className?: string }) {
-  if (p.kind === "app")
+  if (p.kind === "app" && !p.shots)
     return (
       <div aria-hidden className={cn(stage, className)}>
         <MiniApp slug={p.slug} />
@@ -449,7 +357,7 @@ export function ProjectStage({ project: p, className }: { project: Project; clas
             <span key={i} className="h-2 w-2 rounded-full bg-neutral-300" />
           ))}
           <span className="mx-auto truncate pr-6 text-[11px] text-neutral-500">
-            {p.url ? new URL(p.url).host : ""}
+            {p.url ? new URL(p.url).host : p.shots}
           </span>
         </div>
         <img

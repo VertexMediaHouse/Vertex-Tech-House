@@ -20,6 +20,29 @@ export type Project = {
   features: { title: string; body: string }[];
   /** captions for 1.jpg to 5.jpg; 1 is the hero shot */
   gallery?: string[];
+  /**
+   * For a login-only app: the host of its public sign-in page. full.jpg, mobile.jpg and 1.jpg
+   * are real screenshots of that page, and the card shows them instead of the sample screen.
+   */
+  shots?: string;
+
+  /* case study page; each falls back to the fields above when missing */
+  /** outcome headline for the page's h1 (falls back to the name) */
+  headline?: string;
+  /** e.g. "Phase 1 handed over" (falls back to "Live" or the year) */
+  status?: string;
+  /** one line about the client's company (falls back to industry and location) */
+  about?: string;
+  /** the client's own site, when it isn't `url` */
+  website?: string;
+  /** three ticks under "The solution" (falls back to the first three feature titles) */
+  points?: string[];
+  /** what the build connects to (falls back to "Built with": the stack) */
+  integrations?: string[];
+  /** short status notes (falls back to "What we did": the services) */
+  notes?: string[];
+  /** a quote the client has approved; the "Client review" block only shows when set */
+  review?: { quote: string; name: string; role: string; photo?: string };
 };
 
 export const projectImage = (slug: string, file: string) => `/assets/portfolio/${slug}/${file}.jpg`;
@@ -28,6 +51,15 @@ export const projects: Project[] = [
   {
     slug: "parkan-group",
     name: "Parkan Group",
+    headline: "Three businesses, one site for 1,700+ dealers",
+    about:
+      "An electrical distributor supplying 1,700+ dealers from 13 branches across Karnataka, Goa and Gujarat.",
+    integrations: ["Google Maps for every branch", "Click-to-call", "LinkedIn and Instagram"],
+    notes: [
+      "Dealers, contractors and project buyers each get their own path",
+      "Electrical works on 50+ government projects, shown as proof for tender buyers",
+      "Every page ends in an enquiry",
+    ],
     client: "Parkan Group",
     industry: "Electrical distribution & manufacturing",
     location: "Karnataka, Goa & Gujarat, India",
@@ -76,6 +108,23 @@ export const projects: Project[] = [
   {
     slug: "fcd-drywall",
     name: "FCD Drywall",
+    headline: "Drywall quotes in minutes, not days",
+    status: "Site live, estimator in final testing",
+    about: "A residential and commercial drywall contractor in Orange County, California.",
+    integrations: [
+      "Supabase",
+      "Resend email",
+      "OpenAI chatbot",
+      "Retail price listings",
+      "Google reviews",
+      "Click-to-call",
+      "Cloudflare Web Analytics",
+    ],
+    notes: [
+      "The price estimator is in final testing before public launch",
+      "Staff change rates, prices and questions from /admin, with no code change",
+      "Every request arrives with measurements, photos and a calculated total",
+    ],
     client: "FCD Drywall Inc",
     industry: "Drywall repair & interior finishing",
     location: "Mission Viejo, California",
@@ -124,6 +173,15 @@ export const projects: Project[] = [
   {
     slug: "gbv-legacy-group",
     name: "GBV Legacy Group",
+    headline: "A clear path for investors and cash buyers",
+    about:
+      "A real estate firm buying, selling and partnering on residential deals in Jacksonville.",
+    integrations: ["Buyers list into the deal pipeline", "Partner application form"],
+    notes: [
+      "Rebuilt from a Framer export as a React site",
+      "All deal content lives in one data file the team can update",
+      "Every route has its own prerendered page for search",
+    ],
     client: "GBV Legacy Group",
     industry: "Real estate investment",
     location: "Jacksonville, Florida",
@@ -172,6 +230,13 @@ export const projects: Project[] = [
   {
     slug: "quick-close-property-solutions",
     name: "Quick Close Property Solutions",
+    headline: "Everything points to one cash offer",
+    about: "Buys houses for cash in Jacksonville, as-is, with no agent fees.",
+    notes: [
+      "Get My Cash Offer sits in the header, the hero and the end of every section",
+      "An FAQ answers objections before the first call",
+      "Jacksonville neighbourhoods and nearby towns listed for local search",
+    ],
     client: "Quick Close Property Solutions",
     industry: "Residential cash home buying",
     location: "Jacksonville, Florida",
@@ -220,6 +285,14 @@ export const projects: Project[] = [
   {
     slug: "dispo-with-don",
     name: "Dispo With Don",
+    headline: "Wholesale deals with the numbers up front",
+    about: "Helps real estate wholesalers move the deals they've put under contract.",
+    integrations: ["GoHighLevel-ready forms"],
+    notes: [
+      "Eight pages, with live deals by city",
+      "The 55% fee split is front and centre",
+      "Every form runs through one handler, ready for GoHighLevel",
+    ],
     client: "Dispo With Don",
     industry: "Real estate wholesale dispositions",
     location: "United States",
@@ -268,7 +341,14 @@ export const projects: Project[] = [
   {
     slug: "qcps-commercial",
     name: "QCPS Commercial",
-    client: "QCPS — Quick Commercial Property Solution",
+    headline: "Commercial space, searchable from the first screen",
+    about: "Buys commercial property for cash and helps companies buy or lease space.",
+    notes: [
+      "The commercial side of Quick Close Property Solutions",
+      "Search by location, type and price right from the hero",
+      "Separate paths for owners selling and businesses looking for space",
+    ],
+    client: "Quick Commercial Property Solution",
     industry: "Commercial real estate",
     location: "United States",
     year: "2026",
@@ -316,7 +396,16 @@ export const projects: Project[] = [
   {
     slug: "rentre",
     name: "Rentre",
-    client: "Rentre (rentre.ca)",
+    headline: "One verified Renter Passport for every landlord",
+    about:
+      "rentre.ca, a Canadian rental marketplace built around transparent pricing and personal match scores.",
+    integrations: ["Interactive maps", "Renter Passport verification"],
+    notes: [
+      "Built from the Figma design into a working web app",
+      "Five roles, each with its own sign-up path",
+      "Tenancy rules for every province and territory, one click away",
+    ],
+    client: "Rentre",
     industry: "Rental marketplace",
     location: "Canada",
     year: "2026",
@@ -370,6 +459,19 @@ export const projects: Project[] = [
   {
     slug: "effinanceforacc",
     name: "Effinanceforacc",
+    headline: "US accounting, explained before the first call",
+    about: "Outsourced accounting and bookkeeping to US standards, for businesses and CPA firms.",
+    integrations: [
+      "Chat widget",
+      "Consultation booking",
+      "Google Maps location",
+      "Facebook, LinkedIn and Instagram",
+    ],
+    notes: [
+      "Services organised by need and by industry",
+      "Each page ends with a free consultation",
+      "We also built their email outreach system",
+    ],
     client: "Effinanceforacc",
     industry: "Accounting & bookkeeping",
     location: "India, serving US businesses",
@@ -418,7 +520,23 @@ export const projects: Project[] = [
   {
     slug: "vertex-media-house",
     name: "Vertex Media House",
-    client: "Vertex Media House (our sister company)",
+    headline: "Editing work that plays right on the page",
+    status: "Live, updated since 2025",
+    about: "Our sister company, editing reels, YouTube videos and podcasts.",
+    integrations: [
+      "Cal.com booking",
+      "WhatsApp",
+      "Google Analytics",
+      "Google Ads tracking",
+      "Cloudflare Web Analytics",
+      "Instagram and LinkedIn",
+    ],
+    notes: [
+      "Iterated since 2025, most recently with a full rebrand",
+      "A page for each of the four services",
+      "Server-rendered on Cloudflare Workers",
+    ],
+    client: "Vertex Media House",
     industry: "Video editing agency",
     location: "India, working worldwide",
     year: "2025 – 2026",
@@ -466,7 +584,27 @@ export const projects: Project[] = [
   {
     slug: "selverra",
     name: "Selverra",
-    client: "Selverra Jewellers",
+    // the case study design names the client "Selverra Studio"; the home page marquee still says
+    // "Selverra Jewellers"
+    client: "Selverra Studio",
+    headline: "Every Meta ad lead in one place",
+    status: "Phase 1 handed over",
+    about: "A silver atelier in Ahmedabad.",
+    // TODO(content): confirm the client's domain before launch (taken from the design file)
+    website: "https://selverrastudio.com",
+    shots: "crm.selverrastudio.com",
+    points: [
+      "Leads sorted by campaign and ad set",
+      "Owner, manager and sales person access",
+      "Issues raised as tickets inside the system",
+    ],
+    integrations: ["Meta Ads", "Lead forms on Meta"],
+    notes: [
+      "Phase 1 handed over in December 2026 and being tested by their team",
+      "Moving to AWS hosting next",
+      "Requests are tracked as tickets, so nothing gets lost in chats",
+    ],
+    // TODO(content): add `review` once Selverra Studio sends two lines, a name, a role and a photo
     industry: "Jewellery retail",
     location: "India",
     year: "2026",
@@ -485,11 +623,11 @@ export const projects: Project[] = [
       "Cloudflare Workers",
     ],
     overview:
-      "Selverra Jewellers gets most of its enquiries from Meta ads. We built them a leads CRM that pulls those leads in live and walks each one through calls, store visits and sales.",
+      "Selverra Studio gets most of its enquiries from Meta ads. We built them a leads CRM that pulls those leads in live and walks each one through calls, store visits and sales.",
     challenge:
-      "Leads from Facebook and Instagram forms sat in Meta's dashboard, mixed with fake and junk entries. Salespeople couldn't tell which leads were worth calling, and the owner couldn't see who was working on what.",
+      "Leads came from several Meta campaigns and had to be collected one campaign at a time. Nobody could see in one place which ad brought which lead, or who was handling it.",
     solution:
-      "The CRM reads campaigns, ads, lead forms and leads straight from the Meta Graph API. The access token never leaves the server. Every lead gets an AI genuineness score, then moves through a call-stage pipeline to a store visit. Each role sees its own dashboard.",
+      "A CRM that pulls every Meta lead in by itself, with its campaign and ad set attached. Everyone signs in to the access their role needs.",
     features: [
       {
         title: "Live Meta leads",
@@ -520,24 +658,45 @@ export const projects: Project[] = [
   {
     slug: "luxerefy",
     name: "Luxerefy",
+    shots: "crm.luxerefy.com",
+    headline: "Every luxury lead, listing and follow-up in one CRM",
+    status: "Live on their own domain",
+    about: "Sells luxury property in Ahmedabad.",
+    integrations: [
+      "99acres",
+      "Social media",
+      "Website",
+      "Referrals",
+      "Excel import and export",
+      "Supabase",
+    ],
+    notes: [
+      "Leads from 99acres, social media, the website and referrals land in one place",
+      "The CRM runs on a domain in the client's name",
+      "Existing spreadsheets came in through Excel import",
+      "Role-based sign-in for the sales team",
+    ],
     client: "Luxerefy",
     industry: "Luxury real estate",
     location: "Ahmedabad, India",
     year: "2026",
     kind: "app",
     summary:
-      "Luxury real estate in Ahmedabad: leads, properties, tasks and the sales pipeline in one place.",
+      "Luxury real estate in Ahmedabad: leads from 99acres, social media, the website and referrals land in one CRM with the listings, tasks and sales pipeline.",
     tags: ["CRM", "Real estate"],
     services: ["CRM build", "Data migration"],
     stack: ["React", "TypeScript", "Vite", "Supabase", "TanStack Query", "SheetJS"],
     overview:
       "Luxerefy sells luxury property in Ahmedabad. We built a CRM that keeps every lead, listing and follow-up for their sales team in one system.",
     challenge:
-      "High-value buyers expect fast, personal follow-up. With leads spread across portals, phones and spreadsheets, enquiries went cold and nobody had a clear view of the pipeline.",
+      "High-value buyers expect fast, personal follow-up. With leads coming from 99acres, social media, the website and referrals, and kept in phones and spreadsheets, enquiries went cold and nobody had a clear view of the pipeline.",
     solution:
-      "A CRM shaped around how a luxury sales team works: contacts and leads, a property inventory, a deal pipeline, tasks and a calendar. Sign-in is role-based, and Excel import and export let the team bring their existing data with them.",
+      "Every lead from 99acres, social media, the website and referrals lands in one CRM, where it is tracked and followed up. It is shaped around how a luxury sales team works: contacts and leads, a property inventory, a deal pipeline, tasks and a calendar. Sign-in is role-based, and Excel import and export let the team bring their existing data with them.",
     features: [
-      { title: "Leads & contacts", body: "Every enquiry and buyer, with history and next step." },
+      {
+        title: "Leads & contacts",
+        body: "Every enquiry from 99acres, social media, the website and referrals, with history and next step.",
+      },
       {
         title: "Property inventory",
         body: "Listings with details, matched to the leads interested in them.",
@@ -557,129 +716,6 @@ export const projects: Project[] = [
       {
         title: "Excel import/export",
         body: "Bring existing spreadsheets in and export reports out.",
-      },
-    ],
-  },
-  {
-    slug: "vertex-reality",
-    name: "Vertex Reality",
-    client: "Vertex Reality",
-    industry: "Real estate",
-    location: "Ahmedabad, India",
-    year: "2026",
-    kind: "app",
-    summary:
-      "Leads from 99acres, social media, the website and referrals land in one follow-up queue.",
-    tags: ["CRM", "Real estate"],
-    services: ["CRM build", "Lead capture", "Backups"],
-    stack: ["React", "TypeScript", "Vite", "Supabase", "SheetJS", "Cloudflare Workers"],
-    overview:
-      "Vertex Reality is a real estate brokerage in Ahmedabad. Its tagline for the CRM says it all: every enquiry captured, every follow-up on time.",
-    challenge:
-      "Enquiries came in from 99acres, Instagram, Facebook, the website and referrals, each into a different inbox. Follow-ups depended on memory, and a missed callback meant a lost buyer.",
-    solution:
-      "All sources feed one CRM with a follow-up queue for each salesperson. On top of that it covers properties, the deal pipeline, tickets, documents and team goals, with an automatic backup to a Google Sheet.",
-    features: [
-      {
-        title: "Every source, one queue",
-        body: "99acres, social media, website and referral leads land in the same place.",
-      },
-      {
-        title: "Follow-up tracking",
-        body: "Due and overdue follow-ups for each salesperson, every day.",
-      },
-      { title: "Properties & pipeline", body: "Inventory and deals moving through stages." },
-      {
-        title: "Tickets & documents",
-        body: "Client requests and paperwork attached to the right deal.",
-      },
-      {
-        title: "Team & goals",
-        body: "Sales team management with targets and progress.",
-      },
-      {
-        title: "Sheet backup",
-        body: "Data mirrored to a backup Google Sheet so nothing is ever lost.",
-      },
-    ],
-  },
-  {
-    slug: "vertex-os",
-    name: "Vertex OS",
-    client: "Internal: Vertex Media House & Vertex Tech House",
-    industry: "Agency operations",
-    location: "India",
-    year: "2026",
-    kind: "app",
-    summary:
-      "The system we run Vertex Media House and Vertex Tech House on: clients, projects and team.",
-    tags: ["Internal tool", "ERP"],
-    services: ["Product design", "Full-stack build"],
-    stack: ["React", "TypeScript", "Hono", "Postgres", "Better Auth", "Resend", "Recharts"],
-    overview:
-      "Vertex OS is our own operations platform. It runs both companies, video editing and software, from one place.",
-    challenge:
-      "Two companies with different kinds of work (video edits vs. software builds) were running on a patchwork of sheets, chats and tools. Nobody could see leads, projects, hours and invoices together.",
-    solution:
-      "One app with a company switch (All / VMH / VTH) that scopes every module. Leads become clients, clients get projects from VMH or VTH templates, and time, tasks and invoices roll up into reports. Clients also get their own portal.",
-    features: [
-      {
-        title: "Company switch",
-        body: "Every screen filters to Vertex Media House, Vertex Tech House or both.",
-      },
-      {
-        title: "Leads to invoices",
-        body: "Leads, clients, projects, tasks, time tracking and invoices in one flow.",
-      },
-      {
-        title: "Project templates",
-        body: "Separate templates for video production and software builds.",
-      },
-      {
-        title: "Client portal",
-        body: "Clients follow their own projects and files without email chains.",
-      },
-      {
-        title: "Reports & goals",
-        body: "Revenue reports and goals across both companies.",
-      },
-      {
-        title: "Ctrl/⌘ K everywhere",
-        body: "Global search and a command palette across every module.",
-      },
-    ],
-  },
-  {
-    slug: "effinanceforacc-mailer",
-    name: "Effinanceforacc Mailer",
-    client: "Effinanceforacc",
-    industry: "Accounting & bookkeeping",
-    location: "India, serving US businesses",
-    year: "2026",
-    kind: "app",
-    summary: "Automated client email for an accounting firm, running on Cloudflare Workers.",
-    tags: ["Automation", "Email"],
-    services: ["Email automation", "Dashboard"],
-    stack: ["JavaScript", "Cloudflare Workers"],
-    overview:
-      "Alongside their website, we built Effinanceforacc a dashboard to run their email outreach to US businesses and CPA firms.",
-    challenge:
-      "Outreach was done by hand: copying lists, writing emails and tracking replies in a spreadsheet. It took hours every week and follow-ups were missed.",
-    solution:
-      "A lightweight dashboard on Cloudflare Workers. The team connects their mail account once, sets up the email details and lets the system do the sending.",
-    features: [
-      {
-        title: "Connection settings",
-        body: "Connect the sending account once from the dashboard.",
-      },
-      { title: "Email details", body: "Subject, body and recipients managed in one screen." },
-      {
-        title: "Hands-off sending",
-        body: "Emails go out from the system instead of being sent one by one.",
-      },
-      {
-        title: "Runs on the edge",
-        body: "Serverless on Cloudflare Workers, with no server to maintain.",
       },
     ],
   },
